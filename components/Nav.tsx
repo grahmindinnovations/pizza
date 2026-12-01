@@ -11,6 +11,7 @@ const LINKS = [
 
 export default function Nav() {
   const [on, setOn] = useState("#top");
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     const sync = () => {
@@ -22,6 +23,12 @@ export default function Nav() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
+  useEffect(() => {
+    const close = () => setMenu(false);
+    window.addEventListener("hashchange", close);
+    return () => window.removeEventListener("hashchange", close);
+  }, []);
+
   return (
     <header className="nav">
       <a className="nav-brand" href="#top">
@@ -31,25 +38,47 @@ export default function Nav() {
           <em>Pizza</em>
         </span>
       </a>
-      <nav className="nav-links">
+      <nav className={`nav-links ${menu ? "open" : ""}`}>
         {LINKS.map((l) => (
           <a
             key={l.href}
             href={l.href}
             className={on === l.href ? "on" : ""}
-            onClick={() => setOn(l.href)}
+            onClick={() => {
+              setOn(l.href);
+              setMenu(false);
+            }}
           >
             {l.label}
           </a>
         ))}
+        <a
+          className="nav-route-mobile"
+          href={mapsLink()}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => setMenu(false)}
+        >
+          Route
+        </a>
       </nav>
       <div className="nav-cta">
-        <a className="btn btn-ghost" href={mapsLink()} target="_blank" rel="noreferrer">
+        <a className="btn btn-ghost nav-route-desk" href={mapsLink()} target="_blank" rel="noreferrer">
           Route
         </a>
         <a className="btn btn-yellow" href="#book">
           Tisch <span className="arrow">→</span>
         </a>
+        <button
+          className={`nav-burger ${menu ? "open" : ""}`}
+          aria-label="Menü"
+          aria-expanded={menu}
+          onClick={() => setMenu((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
     </header>
   );
