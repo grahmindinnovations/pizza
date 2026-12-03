@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isPhone } from "@/lib/phone";
+import { useLang } from "./Language";
 
 export default function OvenDough() {
+  const { t } = useLang();
   const [held, setHeld] = useState(false);
   const heldRef = useRef(false);
   const cutRef = useRef(52);
@@ -16,7 +19,7 @@ export default function OvenDough() {
   };
 
   useEffect(() => {
-    if (held) return;
+    if (held || isPhone()) return;
     let dir = 1;
     let c = cutRef.current;
     const t = setInterval(() => {
@@ -35,7 +38,7 @@ export default function OvenDough() {
 
   return (
     <section className="wipe-sec" id="oven">
-      <div className="marquee">Ofen & Teig · Sesam · Fire · Steam · Proper · </div>
+      <div className="marquee">{t("ovenMarquee")}</div>
       <div
         className="wipe"
         ref={box}
@@ -62,13 +65,13 @@ export default function OvenDough() {
         />
         <div className="wipe-cta">
           <h3>
-            Two stations.<br />One kitchen.
+            {t("twoStations")}<br />{t("oneKitchen")}
           </h3>
-          <p style={{ margin: "6px 0 14px" }}>Teig 48 Stunden. Ofen auf voller Flamme.</p>
-          <a className="btn btn-yellow" href="#book">Tisch reservieren →</a>
+          <p style={{ margin: "6px 0 14px" }}>{t("ovenBody")}</p>
+          <a className="btn btn-yellow" href="#book">{t("reserveArrow")}</a>
         </div>
-        <span className="wipe-label l">Ofen</span>
-        <span className="wipe-label r">Teig</span>
+        <span className="wipe-label l">{t("oven")}</span>
+        <span className="wipe-label r">{t("dough")}</span>
         <div className="wipe-handle" ref={handle} style={{ left: "52%" }}>
           <i>↔</i>
         </div>

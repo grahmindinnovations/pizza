@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CATEGORY_META, SIGNATURE, eur } from "@/data/content";
+import { CATEGORY_META, SIGNATURE, eur, line } from "@/data/content";
 import { openingStatus } from "@/lib/hours";
+import { isPhone } from "@/lib/phone";
+import { useLang } from "./Language";
 
 const N = SIGNATURE.length;
 const STEP = 360 / N;
 const FRONT = 270;
 const HOLD = 0.08;
-const RIM =
-  "SESAM  ·  FIRE  ·  CHARLOTTENBURG  ·  PROPER PIZZA  ·  48H TEIG  ·  ";
+const RIM = {
+  de: "SESAM  ·  FEUER  ·  CHARLOTTENBURG  ·  PROPER PIZZA  ·  48H TEIG  ·  ",
+  en: "SESAME  ·  FIRE  ·  CHARLOTTENBURG  ·  PROPER PIZZA  ·  48H DOUGH  ·  ",
+};
 
 function splitName(name: string) {
   const parts = name.trim().split(" ");
@@ -27,7 +31,8 @@ export default function Hero() {
   const [i, setI] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [view, setView] = useState(false);
-  const [open, setOpen] = useState({ open: true, label: "Open now", until: "until 23:00" });
+  const { lang, t } = useLang();
+  const [open, setOpen] = useState({ open: true, label: "Geöffnet", until: "bis 23:00" });
 
   const iRef = useRef(0);
   const dragRef = useRef(0);
@@ -41,7 +46,7 @@ export default function Hero() {
 
   const dish = SIGNATURE[i];
   const title = splitName(dish.name);
-  const cat = CATEGORY_META[dish.category].title;
+  const cat = line(lang, CATEGORY_META[dish.category].title);
 
   const scrollToIndex = (n: number, smooth = true) => {
     const idx = ((n % N) + N) % N;
@@ -55,28 +60,29 @@ export default function Hero() {
   };
 
   useEffect(() => {
-    const s = openingStatus();
-    setOpen({
-      open: s.open,
-      label: s.open ? "Open now" : "Closed",
-      until: s.open ? `until ${s.close}` : s.until.replace("öffnet", "opens"),
-    });
-    const t = setInterval(() => {
-      const n = openingStatus();
+    const read = () => {
+      const s = openingStatus();
       setOpen({
-        open: n.open,
-        label: n.open ? "Open now" : "Closed",
-        until: n.open ? `until ${n.close}` : n.until.replace("öffnet", "opens"),
+        open: s.open,
+        label: s.open ? (lang === "de" ? "Geöffnet" : "Open now") : lang === "de" ? "Geschlossen" : "Closed",
+        until: s.open
+          ? `${lang === "de" ? "bis" : "until"} ${s.close}`
+          : lang === "de"
+            ? s.until
+            : s.until.replace("öffnet", "opens"),
       });
-    }, 30_000);
-    return () => clearInterval(t);
-  }, []);
+    };
+    read();
+    const timer = setInterval(read, 30_000);
+    return () => clearInterval(timer);
+  }, [lang]);
 
   useEffect(() => {
     viewRef.current = view;
   }, [view]);
 
   useEffect(() => {
+    if (isPhone()) return;
     let raf = 0;
     let top = 0;
     let span = 1;
@@ -185,27 +191,27 @@ export default function Hero() {
             {title.top ? <span>{title.top}</span> : null}
             <em>{title.bottom}</em>
           </h1>
-          <p className="hero-desc">{dish.desc}</p>
+          <p className="hero-desc">{lang === "de" ? dish.descDe : dish.desc}</p>
           <div className="hero-price">
             <span className="price-pill">
-              <small>€</small> {eur(dish.price).replace("€", "").trim()}
+              <small>€</small> {eur(dish.price, lang).replace("€", "").trim()}
             </span>
             <button className="btn btn-white" onClick={() => setView(true)}>
-              View the dish <span className="arrow">→</span>
+              {t("viewDish")} <span className="arrow">→</span>
             </button>
           </div>
           <div className="hero-ctrl">
-            <button className="icon-btn" onClick={() => go(i - 1)} aria-label="Zurück">
+            <button className="icon-btn" onClick={() => go(i - 1)} aria-label={t("back")}>
               ‹
             </button>
             <div className="progress">
               <i style={{ width: `${((i + 1) / N) * 100}%` }} />
             </div>
-            <button className="icon-btn" onClick={() => go(i + 1)} aria-label="Weiter">
+            <button className="icon-btn" onClick={() => go(i + 1)} aria-label={t("next")}>
               ›
             </button>
           </div>
-          <p className="hero-hint">Scroll or drag the table · Tap the dish to see what’s inside</p>
+          <p className="hero-hint">{t("heroHint")}</p>
         </div>
 
         <div className="table-stage">
@@ -225,7 +231,7 @@ export default function Hero() {
                 />
               </defs>
               <text>
-                <textPath href="#heroRimPath">{RIM}{RIM}</textPath>
+                <textPath href="#heroRimPath">{RIM[lang]}{RIM[lang]}</textPath>
               </text>
             </svg>
             {SIGNATURE.map((p, idx) => {
@@ -275,10 +281,10 @@ export default function Hero() {
               ))}
               <img src={dish.image} alt={dish.name} />
               <h3>{dish.name}</h3>
-              <p>{dish.ingredients}</p>
-              <p style={{ marginTop: 8, fontWeight: 800 }}>{eur(dish.price)}</p>
+              <p>{lang === "de" ? dish.ingredients : dish.ingredientsEn}</p>
+              <p style={{ marginTop: 8, fontWeight: 800 }}>{eur(dish.price, lang)}</p>
               <button className="btn btn-crimson" style={{ marginTop: 16 }} onClick={() => setView(false)}>
-                Schließen
+                {t("close")}
               </button>
             </div>
           </div>

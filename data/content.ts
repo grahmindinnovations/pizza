@@ -1,3 +1,10 @@
+export type UILang = "de" | "en";
+export type Bi = { de: string; en: string };
+
+export function line(lang: UILang, text: Bi | string) {
+  return typeof text === "string" ? text : text[lang];
+}
+
 export type Category =
   | "klassiker"
   | "specials"
@@ -15,6 +22,7 @@ export type Pizza = {
   descDe: string;
   ingredients: string;
   veg?: boolean;
+  ingredientsEn: string;
   image: string;
   signature?: boolean;
 };
@@ -22,7 +30,10 @@ export type Pizza = {
 export const SITE = {
   name: "Proper Pizza",
   tagline: "Berlin · Charlottenburg",
-  line: "It's not just pizza, it's Proper Pizza.",
+  line: {
+    de: "Es ist nicht nur Pizza, es ist Proper Pizza.",
+    en: "It's not just pizza, it's Proper Pizza.",
+  },
   address: "Wilmersdorfer Str. 159",
   postal: "10585 Berlin",
   plusCode: "G883+CX Berlin",
@@ -36,13 +47,13 @@ export const SITE = {
     { days: [0], open: "10:00", close: "23:00", label: "So 10–23" },
   ] as { days: number[]; open: string; close: string; label: string }[],
   ticker: [
-    "Wilmersdorfer Straße 159 · Charlottenburg",
-    "48-Stunden-Teig · Sesamkruste",
-    "Halal · Proper Sauce · Proper Käse",
-    "Minis Combo ab 9,90 €",
-    "Do–Sa geöffnet bis 1 Uhr",
-    "Ofen an, Teig ruhend, Berlin hungrig",
-  ],
+    { de: "Wilmersdorfer Straße 159 · Charlottenburg", en: "Wilmersdorfer Straße 159 · Charlottenburg" },
+    { de: "48-Stunden-Teig · Sesamkruste", en: "48-hour dough · sesame crust" },
+    { de: "Halal · Proper Sauce · Proper Käse", en: "Halal · Proper sauce · Proper cheese" },
+    { de: "Minis Combo ab 9,90 €", en: "Minis combo from €9.90" },
+    { de: "Do–Sa geöffnet bis 1 Uhr", en: "Thu–Sat open until 1" },
+    { de: "Ofen an, Teig ruhend, Berlin hungrig", en: "Oven on, dough resting, Berlin hungry" },
+  ] as Bi[],
 };
 
 export const PIZZAS: Pizza[] = [
@@ -55,6 +66,7 @@ export const PIZZAS: Pizza[] = [
     descDe:
       "Die Hauspizza. Propersoße, Properkäse, Peperoni, Rinderschinken, Pilze, Sesamkruste.",
     ingredients: "Propersoße, Properkäse, Peperoni, Prosciutto, Pilze, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, pepperoni, beef ham, mushrooms, sesame",
     image: "/images/pizzas/proper.webp",
     signature: true,
   },
@@ -66,6 +78,7 @@ export const PIZZAS: Pizza[] = [
     desc: "The quiet one. Proper sauce, Proper cheese, sesame. Nothing extra, nothing missing.",
     descDe: "Die Ruhige. Propersoße, Properkäse, Sesam. Nichts extra, nichts zu wenig.",
     ingredients: "Propersoße, Properkäse, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, sesame",
     veg: true,
     image: "/images/pizzas/margherita.webp",
     signature: true,
@@ -78,6 +91,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Beef pepperoni, mushrooms, Proper cheese, sesame. The weeknight legend.",
     descDe: "Rinderwurst, Pilze, Properkäse, Sesam. Die Legende für jeden Abend.",
     ingredients: "Propersoße, Properkäse, Rinderwurst, Pilze, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, beef sausage, mushrooms, sesame",
     image: "/images/pizzas/pepperoni.webp",
     signature: true,
   },
@@ -89,6 +103,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Mushrooms over Proper sauce and cheese, sesame crust.",
     descDe: "Pilze auf Propersoße und Properkäse, Sesamkruste.",
     ingredients: "Propersoße, Properkäse, Pilze, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, mushrooms, sesame",
     veg: true,
     image: "/images/pizzas/funghi.webp",
   },
@@ -100,6 +115,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Zucchini, aubergine, mushrooms, peppers — a full garden on sesame.",
     descDe: "Zucchini, Aubergine, Pilze, Paprika — der ganze Garten auf Sesam.",
     ingredients: "Propersoße, Properkäse, Zucchini, Aubergine, Pilze, Paprika, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, zucchini, aubergine, mushrooms, peppers, sesame",
     veg: true,
     image: "/images/pizzas/vegetarian.webp",
   },
@@ -111,6 +127,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Beef ham, mushrooms, Proper cheese, sesame.",
     descDe: "Rinderschinken, Pilze, Properkäse, Sesam.",
     ingredients: "Propersoße, Properkäse, Rinderschinken, Pilze, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, beef ham, mushrooms, sesame",
     image: "/images/pizzas/prosciutto.webp",
   },
   {
@@ -121,6 +138,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Chicken meatballs, Macho sauce swirl, spices, sesame. Loud on purpose.",
     descDe: "Hähnchenbällchen, Machosoße, Gewürze, Sesam. Laut, mit Absicht.",
     ingredients: "Propersoße, Properkäse, Machosoße, Hähnchenfleischbällchen, Gewürze, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, Macho sauce, chicken meatballs, spices, sesame",
     image: "/images/pizzas/macho.webp",
     signature: true,
   },
@@ -132,6 +150,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Beef sausage and Loca sauce. A little wild, a lot of Proper.",
     descDe: "Rinderwurst und Locasoße. Ein bisschen wild, sehr Proper.",
     ingredients: "Propersoße, Properkäse, Rinderwurst, Locasoße, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, beef sausage, Loca sauce, sesame",
     image: "/images/pizzas/loca.webp",
   },
   {
@@ -142,6 +161,7 @@ export const PIZZAS: Pizza[] = [
     desc: "BBQ sauce, chicken meatballs, spices, sesame.",
     descDe: "BBQ-Soße, Hähnchenbällchen, Gewürze, Sesam.",
     ingredients: "Propersoße, Properkäse, BBQ-Soße, Hähnchenfleischbällchen, Gewürze, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, BBQ sauce, chicken meatballs, spices, sesame",
     image: "/images/pizzas/bbq.webp",
   },
   {
@@ -152,6 +172,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Sucuk and egg on Proper sauce. Breakfast energy, dinner hours.",
     descDe: "Sucuk und Ei auf Propersoße. Frühstücksenergie, Abendstunden.",
     ingredients: "Propersoße, Properkäse, Sucuk, Ei, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, sucuk, egg, sesame",
     image: "/images/pizzas/oriental.webp",
   },
   {
@@ -164,6 +185,8 @@ export const PIZZAS: Pizza[] = [
       "Cheeseburgersoße, Eisbergsalat, Rinderschinken, Hähnchenbällchen, Gurken, Zwiebel, Tomate.",
     ingredients:
       "Properkäse, Cheeseburgersoße, Ketchup, Eisbergsalat, Rinderschinken, Hähnchenbällchen, rote Zwiebeln, Tomaten, Essiggurken, Sesam",
+    ingredientsEn:
+      "Proper cheese, cheeseburger sauce, ketchup, iceberg lettuce, beef ham, chicken meatballs, red onion, tomato, pickles, sesame",
     image: "/images/pizzas/burger.webp",
   },
   {
@@ -174,6 +197,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Chicken meatballs and potato wedges. Comfort, sliced.",
     descDe: "Hähnchenbällchen und Kartoffelecken. Comfort, in Stücken.",
     ingredients: "Propersoße, Properkäse, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, chicken meatballs, potato wedges, sesame",
     image: "/images/pizzas/patata.webp",
     signature: true,
   },
@@ -186,6 +210,8 @@ export const PIZZAS: Pizza[] = [
     descDe: "Patata, dazu Machosoße. Doppelt so laut.",
     ingredients:
       "Propersoße, Properkäse, Machosoße, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
+    ingredientsEn:
+      "Proper sauce, Proper cheese, Macho sauce, chicken meatballs, potato wedges, sesame",
     image: "/images/pizzas/patata-macho.webp",
   },
   {
@@ -197,6 +223,8 @@ export const PIZZAS: Pizza[] = [
     descDe: "Kartoffelecken, Hähnchenbällchen, Locasoße.",
     ingredients:
       "Propersoße, Properkäse, Locasoße, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
+    ingredientsEn:
+      "Proper sauce, Proper cheese, Loca sauce, chicken meatballs, potato wedges, sesame",
     image: "/images/pizzas/patata-loca.webp",
   },
   {
@@ -208,6 +236,8 @@ export const PIZZAS: Pizza[] = [
     descDe: "Ecken, Hähnchen, BBQ. Die Pizza für den Spieltag.",
     ingredients:
       "Propersoße, Properkäse, BBQ-Soße, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
+    ingredientsEn:
+      "Proper sauce, Proper cheese, BBQ sauce, chicken meatballs, potato wedges, sesame",
     image: "/images/pizzas/patata-bbq.webp",
   },
   {
@@ -218,6 +248,7 @@ export const PIZZAS: Pizza[] = [
     desc: "White truffle cream, mushrooms, truffle oil, sesame. The quiet flex.",
     descDe: "Weiße Trüffelsoße, Pilze, Trüffelöl, Sesam. Der leise Flex.",
     ingredients: "Weiße Trüffelsoße, Propersoße, frische Pilze, Trüffelöl, Sesam",
+    ingredientsEn: "White truffle cream, Proper sauce, fresh mushrooms, truffle oil, sesame",
     veg: true,
     image: "/images/pizzas/tartufo.webp",
     signature: true,
@@ -231,6 +262,8 @@ export const PIZZAS: Pizza[] = [
     descDe: "Geräuchertes Rinderfilet, Rucola, Tomate, Parmesan. Nach dem Ofen angezogen.",
     ingredients:
       "Propersoße, Properkäse, geräuchertes Rinderfilet, Rucola, Tomaten, Parmesan, Sesam",
+    ingredientsEn:
+      "Proper sauce, Proper cheese, smoked beef fillet, rocket, tomato, parmesan, sesame",
     image: "/images/pizzas/crudo.webp",
     signature: true,
   },
@@ -242,6 +275,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Four-cheese sauce, mozzarella, parmesan, gorgonzola. A dairy argument, settled.",
     descDe: "Vier-Käse-Soße, Mozzarella, Parmesan, Gorgonzola. Die Käsefrage, geklärt.",
     ingredients: "4-Käse-Soße, Properkäse, Parmesan, Mozzarella, Gorgonzola, Sesam",
+    ingredientsEn: "Four-cheese sauce, Proper cheese, parmesan, mozzarella, gorgonzola, sesame",
     veg: true,
     image: "/images/pizzas/four-cheese.webp",
     signature: true,
@@ -254,6 +288,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Tuna on Proper sauce and cheese. Clean, salty, done.",
     descDe: "Thunfisch auf Propersoße und Käse. Klar, salzig, fertig.",
     ingredients: "Propersoße, Properkäse, Thunfisch, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, tuna, sesame",
     image: "/images/pizzas/tuna.webp",
   },
   {
@@ -265,6 +300,8 @@ export const PIZZAS: Pizza[] = [
     descDe: "Geräuchertes Rind, Rucola, Tomate, Parmesan.",
     ingredients:
       "Propersoße, Properkäse, geräuchertes Rinderfilet, Rucola, Tomaten, Parmesan, Sesam",
+    ingredientsEn:
+      "Proper sauce, Proper cheese, smoked beef fillet, rocket, tomato, parmesan, sesame",
     image: "/images/pizzas/rucola.webp",
   },
   {
@@ -275,6 +312,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Tomato, mozzarella, basil — the small Proper.",
     descDe: "Tomate, Mozzarella, Basilikum — die kleine Proper.",
     ingredients: "Propersoße, Mozzarella, Basilikum, Sesam",
+    ingredientsEn: "Proper sauce, mozzarella, basil, sesame",
     veg: true,
     image: "/images/pizzas/caprese.webp",
   },
@@ -286,6 +324,7 @@ export const PIZZAS: Pizza[] = [
     desc: "Warm Nutella on sesame dough. Dessert that doesn't pretend to be anything else.",
     descDe: "Warme Nutella auf Sesamteig. Nachtisch, der nichts anderes sein will.",
     ingredients: "Nutella, Sesamteig",
+    ingredientsEn: "Nutella, sesame dough",
     veg: true,
     image: "/images/pizzas/nutella.webp",
   },
@@ -296,103 +335,103 @@ export const SIGNATURE = PIZZAS.filter((p) => p.signature);
 export const COMBOS = [
   {
     id: "minis",
-    tag: "Chef's pick",
-    title: "Proper Minis Combo",
-    sub: "3 Mini-Pizzen + 3 Soßen · für 1–2",
+    tag: { de: "Empfehlung", en: "Chef's pick" },
+    title: { de: "Proper Minis Combo", en: "Proper Minis Combo" },
+    sub: { de: "3 Mini-Pizzen + 3 Soßen · für 1–2", en: "3 mini pizzas + 3 sauces · for 1–2" },
     photo: "/images/pizzas/margherita.webp",
     old: 14.5,
     price: 9.9,
     rating: 4.9,
     votes: "2.1k",
-    kind: "MINIS",
+    kind: { de: "MINIS", en: "MINIS" },
   },
   {
     id: "house",
-    tag: "Signature",
-    title: "House Proper Feast",
-    sub: "Proper + Pepperoni + 2 Getränke",
+    tag: { de: "Hauspizza", en: "Signature" },
+    title: { de: "Haus-Proper-Fest", en: "House Proper Feast" },
+    sub: { de: "Proper + Pepperoni + 2 Getränke", en: "Proper + Pepperoni + 2 drinks" },
     photo: "/images/pizzas/proper.webp",
     old: 28,
     price: 22.5,
     rating: 4.8,
     votes: "1.4k",
-    kind: "HOUSE",
+    kind: { de: "HAUS", en: "HOUSE" },
   },
   {
     id: "date",
-    tag: "Date night",
-    title: "Tartufo for two",
-    sub: "Tartufo + Crudo + 2 Spritz",
+    tag: { de: "Date Night", en: "Date night" },
+    title: { de: "Tartufo für zwei", en: "Tartufo for two" },
+    sub: { de: "Tartufo + Crudo + 2 Spritz", en: "Tartufo + Crudo + 2 spritz" },
     photo: "/images/pizzas/tartufo.webp",
     old: 36,
     price: 29,
     rating: 4.9,
     votes: "980",
-    kind: "DATE",
+    kind: { de: "DATE", en: "DATE" },
   },
   {
     id: "group",
-    tag: "Group",
-    title: "Charlottenburg table",
-    sub: "2× 40cm + Patata + 1,5l",
+    tag: { de: "Gruppe", en: "Group" },
+    title: { de: "Tisch Charlottenburg", en: "Charlottenburg table" },
+    sub: { de: "2× 40 cm + Patata + 1,5 l", en: "2× 40cm + Patata + 1.5l" },
     photo: "/images/venue/friends.jpg",
     old: 52,
     price: 42,
     rating: 5.0,
     votes: "640",
-    kind: "SHARING",
+    kind: { de: "TEILEN", en: "SHARING" },
   },
 ];
 
 export const STRIPS = [
-  { id: "storefront", label: "Wilmersdorfer", image: "/images/venue/maps-01.jpg", copy: "Proper Pizza · Charlottenburg" },
-  { id: "oven", label: "Der Ofen", image: "/images/venue/hands-dough.jpg", copy: "Steinofen, volle Hitze" },
-  { id: "sesame", label: "Sesamkruste", image: "/images/pizzas/pepperoni.webp", copy: "Die Kruste, die uns ausmacht" },
-  { id: "house", label: "House pie", image: "/images/pizzas/proper.webp", copy: "Proper Pizza" },
-  { id: "slice", label: "Proper slice", image: "/images/venue/brand-circle.jpg", copy: "When the pizza is too good" },
-  { id: "board", label: "Am Tisch", image: "/images/venue/pizza-board.jpg", copy: "Geteilt schmeckt's lauter" },
-  { id: "marble", label: "Margherita", image: "/images/venue/oven-fire.jpg", copy: "Sauce, Käse, fertig" },
-  { id: "night", label: "Late night", image: "/images/venue/restaurant-night.jpg", copy: "Do–Sa bis 1 Uhr" },
-  { id: "berlin", label: "Berlin", image: "/images/venue/berlin.jpg", copy: "Charlottenburg isst Proper" },
+  { id: "storefront", image: "/images/venue/maps-01.jpg", label: { de: "Wilmersdorfer", en: "Wilmersdorfer" }, copy: { de: "Proper Pizza · Charlottenburg", en: "Proper Pizza · Charlottenburg" } },
+  { id: "oven", image: "/images/venue/hands-dough.jpg", label: { de: "Der Ofen", en: "The oven" }, copy: { de: "Steinofen, volle Hitze", en: "Stone oven, full heat" } },
+  { id: "sesame", image: "/images/pizzas/pepperoni.webp", label: { de: "Sesamkruste", en: "Sesame crust" }, copy: { de: "Die Kruste, die uns ausmacht", en: "The crust people come back for" } },
+  { id: "house", image: "/images/pizzas/proper.webp", label: { de: "Hauspizza", en: "House pie" }, copy: { de: "Proper Pizza", en: "Proper Pizza" } },
+  { id: "slice", image: "/images/venue/brand-circle.jpg", label: { de: "Proper Stück", en: "Proper slice" }, copy: { de: "Wenn die Pizza zu gut ist", en: "When the pizza is too good" } },
+  { id: "board", image: "/images/venue/pizza-board.jpg", label: { de: "Am Tisch", en: "At the table" }, copy: { de: "Geteilt schmeckt's lauter", en: "Shared, it tastes louder" } },
+  { id: "marble", image: "/images/venue/oven-fire.jpg", label: { de: "Margherita", en: "Margherita" }, copy: { de: "Soße, Käse, fertig", en: "Sauce, cheese, done" } },
+  { id: "night", image: "/images/venue/restaurant-night.jpg", label: { de: "Spätabend", en: "Late night" }, copy: { de: "Do–Sa bis 1 Uhr", en: "Thu–Sat until 1" } },
+  { id: "berlin", image: "/images/venue/berlin.jpg", label: { de: "Berlin", en: "Berlin" }, copy: { de: "Charlottenburg isst Proper", en: "Charlottenburg eats Proper" } },
 ];
 
 export const DRINKS = [
-  { id: "spritz", n: "01", name: "Aperol Spritz", image: "/images/drinks/spritz.jpg", blurb: "Prosecco, Aperol, soda. Terrace energy on Wilmersdorfer." },
-  { id: "oldf", n: "02", name: "Proper Old Fashioned", image: "/images/drinks/cocktail.jpg", blurb: "Bourbon, sugar, orange oil. Slow drink, fast pizza." },
-  { id: "limonata", n: "03", name: "Limonata", image: "/images/drinks/limonata.jpg", blurb: "Cold, bitter-sweet, sesame still on your fingers." },
-  { id: "wine", n: "04", name: "Hauswein Rosso", image: "/images/drinks/wine.jpg", blurb: "A house red that knows what to do with pepperoni." },
-  { id: "coffee", n: "05", name: "Espresso", image: "/images/drinks/coffee.jpg", blurb: "After the Tartufo. Short, dark, done." },
-  { id: "cola", n: "06", name: "Proper Cola", image: "/images/drinks/cola.jpg", blurb: "Ice, glass, the classic next to Macho." },
-  { id: "negroni", n: "07", name: "Negroni", image: "/images/drinks/cocktails.jpg", blurb: "Gin, vermouth, Campari. Charlottenburg after 10." },
-  { id: "spritz2", n: "08", name: "Limoncello Sour", image: "/images/venue/plated.jpg", blurb: "Amalfi in a shaker, Berlin in the glass." },
+  { id: "spritz", n: "01", name: "Aperol Spritz", image: "/images/drinks/spritz.jpg", blurb: { de: "Prosecco, Aperol, Soda. Terrassenstimmung an der Wilmersdorfer.", en: "Prosecco, Aperol, soda. Terrace energy on Wilmersdorfer." } },
+  { id: "oldf", n: "02", name: "Proper Old Fashioned", image: "/images/drinks/cocktail.jpg", blurb: { de: "Bourbon, Zucker, Orangenöl. Langsames Getränk, schnelle Pizza.", en: "Bourbon, sugar, orange oil. Slow drink, fast pizza." } },
+  { id: "limonata", n: "03", name: "Limonata", image: "/images/drinks/limonata.jpg", blurb: { de: "Kalt, bitter-süß, Sesam noch an den Fingern.", en: "Cold, bitter-sweet, sesame still on your fingers." } },
+  { id: "wine", n: "04", name: "Hauswein Rosso", image: "/images/drinks/wine.jpg", blurb: { de: "Ein Hausrot, der weiß, was er mit Pepperoni anfängt.", en: "A house red that knows what to do with pepperoni." } },
+  { id: "coffee", n: "05", name: "Espresso", image: "/images/drinks/coffee.jpg", blurb: { de: "Nach dem Tartufo. Kurz, dunkel, fertig.", en: "After the Tartufo. Short, dark, done." } },
+  { id: "cola", n: "06", name: "Proper Cola", image: "/images/drinks/cola.jpg", blurb: { de: "Eis, Glas, der Klassiker neben der Macho.", en: "Ice, glass, the classic next to Macho." } },
+  { id: "negroni", n: "07", name: "Negroni", image: "/images/drinks/cocktails.jpg", blurb: { de: "Gin, Wermut, Campari. Charlottenburg nach 22 Uhr.", en: "Gin, vermouth, Campari. Charlottenburg after 10." } },
+  { id: "spritz2", n: "08", name: "Limoncello Sour", image: "/images/venue/plated.jpg", blurb: { de: "Amalfi im Shaker, Berlin im Glas.", en: "Amalfi in a shaker, Berlin in the glass." } },
 ];
 
 export const OFFERS = [
   {
-    kicker: "Proper Pizza · Berlin",
-    title: "Proper Minis Combo",
-    sub: "3 Mini-Pizzen + 3 Soßen",
-    when: "Jeden Tag · ab 10 Uhr",
-    save: "Save 30%",
-    cta: "Jetzt bestellen",
+    kicker: { de: "Proper Pizza · Berlin", en: "Proper Pizza · Berlin" },
+    title: { de: "Proper Minis Combo", en: "Proper Minis Combo" },
+    sub: { de: "3 Mini-Pizzen + 3 Soßen", en: "3 mini pizzas + 3 sauces" },
+    when: { de: "Jeden Tag · ab 10 Uhr", en: "Every day · from 10" },
+    save: { de: "30 % sparen", en: "Save 30%" },
+    cta: { de: "Jetzt reservieren", en: "Reserve now" },
     image: "/images/pizzas/margherita.webp",
   },
   {
-    kicker: "Happy Hour",
-    title: "Spritz & Slice",
-    sub: "Aperol + beliebige 20cm",
-    when: "Mo–Fr 15–18 Uhr",
-    save: "11,90 €",
-    cta: "Zur Bar",
+    kicker: { de: "Happy Hour", en: "Happy hour" },
+    title: { de: "Spritz & Stück", en: "Spritz & slice" },
+    sub: { de: "Aperol + beliebige 20 cm", en: "Aperol + any 20cm" },
+    when: { de: "Mo–Fr 15–18 Uhr", en: "Mon–Fri 15–18" },
+    save: { de: "11,90 €", en: "€11.90" },
+    cta: { de: "Zur Bar", en: "To the bar" },
     image: "/images/pizzas/pepperoni.webp",
   },
   {
-    kicker: "Family",
-    title: "60cm Proper",
-    sub: "Die große für den Tisch",
-    when: "Do–So ab 17 Uhr",
-    save: "bis 21,50 €",
-    cta: "Tisch decken",
+    kicker: { de: "Familie", en: "Family" },
+    title: { de: "60 cm Proper", en: "60cm Proper" },
+    sub: { de: "Die große für den Tisch", en: "The big one for the table" },
+    when: { de: "Do–So ab 17 Uhr", en: "Thu–Sun from 17" },
+    save: { de: "bis 21,50 €", en: "up to €21.50" },
+    cta: { de: "Tisch decken", en: "Set the table" },
     image: "/images/pizzas/proper.webp",
   },
 ];
@@ -400,56 +439,56 @@ export const OFFERS = [
 export const NIGHTS = [
   {
     id: "opening",
-    day: "NEU",
-    title: "Grand Opening",
-    tag: "Charlottenburg",
-    when: "Wilmersdorfer Str. 159",
-    copy: "Balloons still up. Ofen already loud. Berlin's Proper table is open.",
+    day: { de: "NEU", en: "NEW" },
+    title: { de: "Eröffnung", en: "Grand opening" },
+    tag: { de: "Charlottenburg", en: "Charlottenburg" },
+    when: { de: "Wilmersdorfer Str. 159", en: "Wilmersdorfer Str. 159" },
+    copy: { de: "Luftballons hängen noch. Der Ofen ist schon laut. Berlins Proper-Tisch ist offen.", en: "Balloons still up. The oven is already loud. Berlin's Proper table is open." },
     image: "/images/venue/maps-01.jpg",
   },
   {
     id: "match",
-    day: "SA",
-    title: "Match Day",
-    tag: "The lounge",
-    when: "Samstag ab 15 Uhr",
-    copy: "Patata on the table, cola in the glass, score on the wall.",
+    day: { de: "SA", en: "SAT" },
+    title: { de: "Spieltag", en: "Match day" },
+    tag: { de: "Die Lounge", en: "The lounge" },
+    when: { de: "Samstag ab 15 Uhr", en: "Saturday from 15:00" },
+    copy: { de: "Patata auf dem Tisch, Cola im Glas, der Spielstand an der Wand.", en: "Patata on the table, cola in the glass, the score on the wall." },
     image: "/images/venue/friends.jpg",
   },
   {
     id: "date",
-    day: "FR",
-    title: "Date Slice",
-    tag: "Signature",
-    when: "Freitag ab 19 Uhr",
-    copy: "Tartufo, two spritz, the window on Wilmersdorfer.",
+    day: { de: "FR", en: "FRI" },
+    title: { de: "Date-Stück", en: "Date slice" },
+    tag: { de: "Signature", en: "Signature" },
+    when: { de: "Freitag ab 19 Uhr", en: "Friday from 19:00" },
+    copy: { de: "Tartufo, zwei Spritz, das Fenster zur Wilmersdorfer.", en: "Tartufo, two spritz, the window on Wilmersdorfer." },
     image: "/images/venue/trattoria.jpg",
   },
   {
     id: "late",
-    day: "DO–SA",
-    title: "Late Oven",
-    tag: "Weekends",
-    when: "Bis 1 Uhr",
-    copy: "The dough doesn't sleep. Neither does Charlottenburg.",
+    day: { de: "DO–SA", en: "THU–SAT" },
+    title: { de: "Später Ofen", en: "Late oven" },
+    tag: { de: "Wochenende", en: "Weekends" },
+    when: { de: "Bis 1 Uhr", en: "Until 1" },
+    copy: { de: "Der Teig schläft nicht. Charlottenburg auch nicht.", en: "The dough doesn't sleep. Neither does Charlottenburg." },
     image: "/images/venue/restaurant-night.jpg",
   },
   {
     id: "live",
-    day: "FR",
-    title: "Live Sets",
-    tag: "Friday",
-    when: "Freitag 21 Uhr",
-    copy: "Low lights, sesame in the air, a playlist that doesn't rush you.",
+    day: { de: "FR", en: "FRI" },
+    title: { de: "Live-Sets", en: "Live sets" },
+    tag: { de: "Freitag", en: "Friday" },
+    when: { de: "Freitag 21 Uhr", en: "Friday 21:00" },
+    copy: { de: "Wenig Licht, Sesam in der Luft, eine Playlist, die dich nicht hetzt.", en: "Low lights, sesame in the air, a playlist that doesn't rush you." },
     image: "/images/nights/concert.jpg",
   },
   {
     id: "family",
-    day: "SO",
-    title: "Family Sunday",
-    tag: "Sunday",
-    when: "Sonntag 12–18 Uhr",
-    copy: "60cm in the middle. Kids, cousins, extra Loca sauce.",
+    day: { de: "SO", en: "SUN" },
+    title: { de: "Familien-Sonntag", en: "Family Sunday" },
+    tag: { de: "Sonntag", en: "Sunday" },
+    when: { de: "Sonntag 12–18 Uhr", en: "Sunday 12–18" },
+    copy: { de: "60 cm in der Mitte. Kinder, Cousins, extra Locasoße.", en: "60cm in the middle. Kids, cousins, extra Loca sauce." },
     image: "/images/venue/table-spread.jpg",
   },
 ];
@@ -462,50 +501,50 @@ export const ZONES = [
 ];
 
 export const BOOK_CHAPTERS = [
-  { id: "cover", label: "Cover" },
-  { id: "klassiker", label: "Klassiker" },
-  { id: "specials", label: "Specials" },
-  { id: "patata", label: "Patata" },
-  { id: "gourmet", label: "Gourmet" },
-  { id: "suess", label: "Süßes" },
+  { id: "cover", label: { de: "Cover", en: "Cover" } },
+  { id: "klassiker", label: { de: "Klassiker", en: "Classics" } },
+  { id: "specials", label: { de: "Specials", en: "Specials" } },
+  { id: "patata", label: { de: "Patata", en: "Patata" } },
+  { id: "gourmet", label: { de: "Gourmet", en: "Gourmet" } },
+  { id: "suess", label: { de: "Süßes", en: "Sweet" } },
 ];
 
 export const CATEGORY_META: Record<
   Category,
-  { title: string; kicker: string; photo: string; intro: string }
+  { title: Bi; kicker: Bi; photo: string; intro: Bi }
 > = {
   klassiker: {
-    title: "Klassiker",
-    kicker: "Kapitel I",
+    title: { de: "Klassiker", en: "Classics" },
+    kicker: { de: "Kapitel I", en: "Chapter I" },
     photo: "/images/venue/oven-fire.jpg",
-    intro: "Sauce, Käse, Sesam. Der Proper-Grundton.",
+    intro: { de: "Soße, Käse, Sesam. Der Proper-Grundton.", en: "Sauce, cheese, sesame. The Proper baseline." },
   },
   specials: {
-    title: "Specials",
-    kicker: "Kapitel II",
+    title: { de: "Specials", en: "Specials" },
+    kicker: { de: "Kapitel II", en: "Chapter II" },
     photo: "/images/pizzas/macho.webp",
-    intro: "Macho, Loca, BBQ, Oriental — die lauten Seiten.",
+    intro: { de: "Macho, Loca, BBQ, Oriental — die lauten Seiten.", en: "Macho, Loca, BBQ, Oriental — the loud pages." },
   },
   patata: {
-    title: "Patata",
-    kicker: "Kapitel III",
+    title: { de: "Patata", en: "Patata" },
+    kicker: { de: "Kapitel III", en: "Chapter III" },
     photo: "/images/pizzas/patata.webp",
-    intro: "Kartoffelecken auf Pizza. Berlin hat verstanden.",
+    intro: { de: "Kartoffelecken auf Pizza. Berlin hat verstanden.", en: "Potato wedges on pizza. Berlin got it." },
   },
   gourmet: {
-    title: "Gourmet",
-    kicker: "Kapitel IV",
+    title: { de: "Gourmet", en: "Gourmet" },
+    kicker: { de: "Kapitel IV", en: "Chapter IV" },
     photo: "/images/pizzas/tartufo.webp",
-    intro: "Trüffel, Crudo, vier Käse. Wenn es Proper sein soll.",
+    intro: { de: "Trüffel, Crudo, vier Käse. Wenn es Proper sein soll.", en: "Truffle, crudo, four cheeses. When it has to be Proper." },
   },
   suess: {
-    title: "Süßes",
-    kicker: "Kapitel V",
+    title: { de: "Süßes", en: "Sweet" },
+    kicker: { de: "Kapitel V", en: "Chapter V" },
     photo: "/images/pizzas/nutella.webp",
-    intro: "Caprese zum Teilen. Nutella zum Schluss.",
+    intro: { de: "Caprese zum Teilen. Nutella zum Schluss.", en: "Caprese to share. Nutella to finish." },
   },
 };
 
-export function eur(n: number) {
-  return n.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+export function eur(n: number, lang: UILang = "de") {
+  return n.toLocaleString(lang === "de" ? "de-DE" : "en-GB", { style: "currency", currency: "EUR" });
 }

@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { STRIPS } from "@/data/content";
+import { STRIPS, line } from "@/data/content";
+import { isPhone } from "@/lib/phone";
+import { useLang } from "./Language";
 
 export default function DiningStrips() {
+  const { lang, t } = useLang();
   const [open, setOpen] = useState(0);
   const tapLock = useRef(0);
   const openRef = useRef(0);
@@ -11,6 +14,7 @@ export default function DiningStrips() {
   const pin = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (isPhone()) return;
     let raf = 0;
     let top = 0;
     let span = 1;
@@ -78,12 +82,9 @@ export default function DiningStrips() {
   return (
     <section className="strips-pin strips-sec" id="dining" ref={pin}>
       <div className="strips-sticky">
-        <p className="eyebrow">Food & drinks</p>
-        <h2>Dining at Proper</h2>
-        <p className="lede">
-          Eine klare Karte: Sesamkruste, Proper Sauce, 48 Stunden Teig — gebaut für
-          Charlottenburg.
-        </p>
+        <p className="eyebrow">{t("foodDrinks")}</p>
+        <h2>{t("diningTitle")}</h2>
+        <p className="lede">{t("diningLede")}</p>
         <div className="strips" ref={root}>
           {STRIPS.map((s, i) => (
             <button
@@ -103,8 +104,8 @@ export default function DiningStrips() {
                 tapLock.current = window.scrollY;
               }}
             >
-              <span className="strip-copy">{s.copy}</span>
-              <span className="strip-label">{s.label}</span>
+              <span className="strip-copy">{line(lang, s.copy)}</span>
+              <span className="strip-label">{line(lang, s.label)}</span>
             </button>
           ))}
         </div>

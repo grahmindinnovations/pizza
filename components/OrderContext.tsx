@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState } from "react";
-import { PIZZAS, type Pizza } from "@/data/content";
+import { PIZZAS, eur, type Pizza } from "@/data/content";
+import { useLang } from "./Language";
 
 type Order = Record<string, number>;
 
@@ -20,6 +21,7 @@ const OrderContext = createContext<Ctx | null>(null);
 
 export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [order, setOrder] = useState<Order>({});
+  const { lang, t } = useLang();
 
   const value = useMemo(() => {
     const add = (id: string) =>
@@ -43,9 +45,9 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     const preorderNote =
       count === 0
         ? ""
-        : `Vorbestellung · ${total.toLocaleString("de-DE", { style: "currency", currency: "EUR" })} · ${count} ${count === 1 ? "Pizza" : "Pizzen"}`;
+        : `${t("preorder")} · ${eur(total, lang)} · ${count} ${count === 1 ? "Pizza" : lang === "de" ? "Pizzen" : "pizzas"}`;
     return { order, add, remove, clear, lines, total, count, preorderNote };
-  }, [order]);
+  }, [order, lang, t]);
 
   return <OrderContext.Provider value={value}>{children}</OrderContext.Provider>;
 }

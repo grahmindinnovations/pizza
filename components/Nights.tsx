@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { NIGHTS } from "@/data/content";
+import { NIGHTS, line } from "@/data/content";
+import { useLang } from "./Language";
 
 export default function Nights() {
+  const { lang, t } = useLang();
   const [on, setOn] = useState<string | null>(null);
   const loop = [...NIGHTS, ...NIGHTS];
   return (
     <section className="nights" id="nights">
       <div className="nights-head">
-        <p className="eyebrow">This week in Charlottenburg</p>
-        <h2>Every night has a mood.</h2>
+        <p className="eyebrow">{t("nightsEye")}</p>
+        <h2>{t("nightsTitle")}</h2>
       </div>
       <div className="nights-track-wrap">
         <div className={`nights-track ${on ? "paused" : ""}`}>
@@ -24,16 +26,16 @@ export default function Nights() {
               onClick={() => setOn(on === `${n.id}-${i}` ? null : `${n.id}-${i}`)}
             >
               <div className="night-photo" style={{ backgroundImage: `url(${n.image})` }}>
-                <span className="pill">{n.day}</span>
+                <span className="pill">{line(lang, n.day)}</span>
               </div>
               <div className="night-bar">
-                <h3>{n.title}</h3>
+                <h3>{line(lang, n.title)}</h3>
                 <span className="go">→</span>
               </div>
               <div className="night-detail">
-                <b>{n.tag}</b>
-                <p>When: {n.when}</p>
-                <p>{n.copy}</p>
+                <b>{line(lang, n.tag)}</b>
+                <p>{t("whenWord")}: {line(lang, n.when)}</p>
+                <p>{line(lang, n.copy)}</p>
               </div>
             </article>
           ))}

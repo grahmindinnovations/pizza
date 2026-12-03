@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isPhone } from "@/lib/phone";
 
 export default function Intro() {
   const mark = useRef<HTMLImageElement>(null);
@@ -9,6 +10,10 @@ export default function Intro() {
 
   useEffect(() => {
     const root = document.documentElement;
+    if (isPhone()) {
+      root.classList.add("intro-done");
+      return;
+    }
     root.classList.remove("intro-done", "intro-landing");
     root.classList.add("introing");
     document.body.style.overflow = "hidden";

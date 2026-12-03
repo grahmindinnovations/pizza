@@ -6,8 +6,11 @@ import {
   CATEGORY_META,
   PIZZAS,
   eur,
+  line,
   type Category,
 } from "@/data/content";
+import { isPhone } from "@/lib/phone";
+import { useLang } from "./Language";
 
 type Leaf = {
   id: string;
@@ -16,22 +19,23 @@ type Leaf = {
 };
 
 function MenuList({ cat }: { cat: Category }) {
+  const { lang } = useLang();
   const meta = CATEGORY_META[cat];
   const items = PIZZAS.filter((p) => p.category === cat);
   return (
     <div>
-      <p className="page-kicker">{meta.kicker}</p>
-      <h3 className="page-title">{meta.title}</h3>
-      <p className="page-intro">{meta.intro}</p>
+      <p className="page-kicker">{line(lang, meta.kicker)}</p>
+      <h3 className="page-title">{line(lang, meta.title)}</h3>
+      <p className="page-intro">{line(lang, meta.intro)}</p>
       {items.map((p) => (
         <div className="menu-line" key={p.id}>
           <div>
             <b>
               {p.name} {p.veg ? "●" : ""}
             </b>
-            <small>{p.ingredients}</small>
+            <small>{lang === "de" ? p.ingredients : p.ingredientsEn}</small>
           </div>
-          <span>{eur(p.price)}</span>
+          <span>{eur(p.price, lang)}</span>
         </div>
       ))}
     </div>
@@ -39,18 +43,51 @@ function MenuList({ cat }: { cat: Category }) {
 }
 
 function PhotoPage({ cat }: { cat: Category }) {
+  const { lang } = useLang();
   const meta = CATEGORY_META[cat];
   return (
     <div>
       <div className="page-photo" style={{ backgroundImage: `url(${meta.photo})` }} />
-      <p className="page-kicker">{meta.kicker}</p>
-      <h3 className="page-title">{meta.title}</h3>
-      <p className="page-intro">{meta.intro}</p>
+      <p className="page-kicker">{line(lang, meta.kicker)}</p>
+      <h3 className="page-title">{line(lang, meta.title)}</h3>
+      <p className="page-intro">{line(lang, meta.intro)}</p>
+    </div>
+  );
+}
+
+function CoverFront() {
+  const { t } = useLang();
+  return (
+    <div className="cover-face" style={{ height: "100%" }}>
+      <div>
+        <img src="/images/brand/logo.svg" alt="" />
+        <p className="eyebrow">{t("theMenu")}</p>
+        <h3 style={{ fontFamily: "var(--font-display)", fontSize: 42 }}>Proper Pizza</h3>
+        <p>Berlin · Charlottenburg</p>
+      </div>
+    </div>
+  );
+}
+
+function CoverBack() {
+  const { lang, t } = useLang();
+  return (
+    <div>
+      <div className="page-photo" style={{ backgroundImage: "url(/images/venue/maps-01.jpg)" }} />
+      <h3 className="page-title">{t("welcome")}</h3>
+      <p className="page-intro">{t("welcomeBody")}</p>
+      {BOOK_CHAPTERS.slice(1).map((c, i) => (
+        <div className="toc-row" key={c.id}>
+          <span>{line(lang, c.label)}</span>
+          <span>{String(i + 3).padStart(2, "0")}</span>
+        </div>
+      ))}
     </div>
   );
 }
 
 export default function MenuBook() {
+  const { lang, t } = useLang();
   const pin = useRef<HTMLElement>(null);
   const bookEl = useRef<HTMLDivElement>(null);
   const [chip, setChip] = useState(0);
@@ -61,31 +98,8 @@ export default function MenuBook() {
     () => [
       {
         id: "cover",
-        front: (
-          <div className="cover-face" style={{ height: "100%" }}>
-            <div>
-              <img src="/images/brand/logo.svg" alt="" />
-              <p className="eyebrow">The menu</p>
-              <h3 style={{ fontFamily: "var(--font-display)", fontSize: 42 }}>Proper Pizza</h3>
-              <p>Berlin · Charlottenburg</p>
-            </div>
-          </div>
-        ),
-        back: (
-          <div>
-            <div className="page-photo" style={{ backgroundImage: "url(/images/venue/maps-01.jpg)" }} />
-            <h3 className="page-title">Willkommen</h3>
-            <p className="page-intro">
-              48-Stunden-Teig, Sesamkruste, Proper Sauce. Wilmersdorfer Str. 159.
-            </p>
-            {BOOK_CHAPTERS.slice(1).map((c, i) => (
-              <div className="toc-row" key={c.id}>
-                <span>{c.label}</span>
-                <span>{String(i + 3).padStart(2, "0")}</span>
-              </div>
-            ))}
-          </div>
-        ),
+        front: <CoverFront />,
+        back: <CoverBack />,
       },
       {
         id: "klassiker",
@@ -119,6 +133,7 @@ export default function MenuBook() {
   const pages = leaves.length;
 
   useEffect(() => {
+    if (isPhone()) return;
     let raf = 0;
     let top = 0;
     let span = 1;
@@ -187,9 +202,9 @@ export default function MenuBook() {
     <section className="book-pin" id="menu" ref={pin}>
       <div className="book-sticky">
         <div className="book-head">
-          <p className="eyebrow">The menu</p>
+          <p className="eyebrow">{t("theMenu")}</p>
           <h2>
-            Open the <span>book</span>
+            {t("openThe")} <span>{t("bookWord")}</span>
           </h2>
         </div>
         <div className="book-scene">
@@ -211,15 +226,15 @@ export default function MenuBook() {
           </div>
         </div>
         <div className="chips">
-          <button className="book-arrows" onClick={() => jump(Math.max(0, chip - 1))} aria-label="Zurück">
+          <button className="book-arrows" onClick={() => jump(Math.max(0, chip - 1))} aria-label={t("back")}>
             <span className="btn btn-crimson" style={{ width: 42, height: 42, padding: 0, justifyContent: "center" }}>‹</span>
           </button>
           {BOOK_CHAPTERS.map((c, i) => (
             <button key={c.id} className={`chip ${chip === i ? "on" : ""}`} onClick={() => jump(i)}>
-              {c.label}
+              {line(lang, c.label)}
             </button>
           ))}
-          <button onClick={() => jump(Math.min(pages - 1, chip + 1))} aria-label="Weiter">
+          <button onClick={() => jump(Math.min(pages - 1, chip + 1))} aria-label={t("next")}>
             <span className="btn btn-crimson" style={{ width: 42, height: 42, padding: 0, justifyContent: "center" }}>›</span>
           </button>
         </div>

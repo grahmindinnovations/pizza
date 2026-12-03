@@ -2,28 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { SITE, ZONES } from "@/data/content";
+import { useLang } from "./Language";
 import { useOrder } from "./OrderContext";
 
 const TIMES = ["11:00", "12:30", "14:00", "17:00", "18:30", "20:00", "21:30", "23:00"];
-const WEEKDAYS = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];
-const WEEKDAYS_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-const MONTHS = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
-const MONTHS_LONG = [
-  "Januar",
-  "Februar",
-  "März",
-  "April",
-  "Mai",
-  "Juni",
-  "Juli",
-  "August",
-  "September",
-  "Oktober",
-  "November",
-  "Dezember",
-];
 
-function days() {
+function comingDays() {
   const out: { d: Date; closed: boolean }[] = [];
   const now = new Date();
   for (let i = 0; i < 10; i++) {
@@ -35,16 +19,16 @@ function days() {
   return out;
 }
 
-function shortDate(d: Date) {
-  return `${WEEKDAYS[d.getDay()]} ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
+function shortDate(d: Date, days: readonly string[], months: readonly string[]) {
+  return `${days[d.getDay()]} ${d.getDate()}. ${months[d.getMonth()]}`;
 }
 
-function longDate(d: Date) {
-  return `${WEEKDAYS_LONG[d.getDay()]}, ${d.getDate()}. ${MONTHS_LONG[d.getMonth()]}`;
+function longDate(d: Date, days: readonly string[], months: readonly string[]) {
+  return `${days[d.getDay()]}, ${d.getDate()}. ${months[d.getMonth()]}`;
 }
 
-export default function Booking() {
-  const range = useMemo(days, []);
+export default function Booking({ id = "book" }: { id?: string }) {
+  const range = useMemo(comingDays, []);
   const [day, setDay] = useState(0);
   const [time, setTime] = useState("18:30");
   const [zone, setZone] = useState(ZONES[0].id);
@@ -52,7 +36,13 @@ export default function Booking() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [ok, setOk] = useState(false);
+  const { t, list } = useLang();
   const { preorderNote, total, count } = useOrder();
+  const dayNames = list("days");
+  const daysLong = list("daysLong");
+  const months = list("months");
+  const monthsLong = list("monthsLong");
+  const zones = list("zones");
   const picked = range[day];
   const zoneName = ZONES.find((z) => z.id === zone)?.name ?? "";
 
@@ -63,15 +53,15 @@ export default function Booking() {
   };
 
   return (
-    <section className="booking" id="book">
+    <section className="booking" id={id}>
       <div className="book-card">
         <form className="book-form" onSubmit={submit}>
           <p className="eyebrow">Wilmersdorfer Str. 159</p>
-          <h2>Book a table.</h2>
+          <h2>{t("bookTitle")}</h2>
           {preorderNote ? (
             <p style={{ marginTop: 8, color: "var(--crimson)", fontWeight: 700 }}>{preorderNote}</p>
           ) : null}
-          <p className="eyebrow" style={{ marginTop: 18 }}>Datum</p>
+          <p className="eyebrow" style={{ marginTop: 18 }}>{t("date")}</p>
           <div className="chips-row">
             {range.map((x, i) => (
               <button
@@ -80,11 +70,11 @@ export default function Booking() {
                 className={`chip-btn ${day === i ? "on" : ""}`}
                 onClick={() => setDay(i)}
               >
-                {shortDate(x.d)}
+                {shortDate(x.d, dayNames, months)}
               </button>
             ))}
           </div>
-          <p className="eyebrow">Uhrzeit</p>
+          <p className="eyebrow">{t("time")}</p>
           <div className="chips-row">
             {TIMES.map((t) => (
               <button
@@ -97,9 +87,9 @@ export default function Booking() {
               </button>
             ))}
           </div>
-          <p className="eyebrow">Platz</p>
+          <p className="eyebrow">{t("place")}</p>
           <div className="zones">
-            {ZONES.map((z) => (
+            {ZONES.map((z, i) => (
               <button
                 type="button"
                 key={z.id}
@@ -107,13 +97,13 @@ export default function Booking() {
                 onClick={() => setZone(z.id)}
               >
                 <div className="ph" style={{ backgroundImage: `url(${z.photo})` }} />
-                <span>{z.name}</span>
+                <span>{zones[i] ?? z.name}</span>
               </button>
             ))}
           </div>
           <div className="fields">
-            <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required />
-            <input placeholder="Telefon" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+            <input placeholder={t("name")} value={name} onChange={(e) => setName(e.target.value)} required />
+            <input placeholder={t("phone")} value={phone} onChange={(e) => setPhone(e.target.value)} required />
             <div className="stepper">
               <button type="button" onClick={() => setGuests(Math.max(1, guests - 1))}>–</button>
               <b>{guests}</b>
@@ -121,7 +111,7 @@ export default function Booking() {
             </div>
           </div>
           <button className="btn btn-yellow" type="submit">
-            Tisch anfragen <span className="arrow">→</span>
+            {t("askTable")} <span className="arrow">→</span>
           </button>
         </form>
         <aside
@@ -129,13 +119,13 @@ export default function Booking() {
           style={{ backgroundImage: "url(/images/venue/maps-01.jpg)" }}
         >
           <div className="live-ticket">
-            <span className={`stamp ${ok ? "show" : ""}`}>ANGEFRAGT</span>
-            <h4>Your table</h4>
+            <span className={`stamp ${ok ? "show" : ""}`}>{t("requested")}</span>
+            <h4>{t("yourTable")}</h4>
             <p>
-              <span>{longDate(picked.d)}</span>
+              <span>{longDate(picked.d, daysLong, monthsLong)}</span>
               <br />
               <span>
-                {time} · {guests} {guests === 1 ? "Gast" : "Gäste"} · {zoneName}
+                {time} · {guests} {guests === 1 ? t("guest") : t("guests")} · {zones[ZONES.findIndex((z) => z.id === zone)] ?? zoneName}
               </span>
             </p>
             <p style={{ marginTop: 8, fontSize: 13, color: "var(--muted)" }}>
@@ -145,7 +135,7 @@ export default function Booking() {
               {count > 0 ? (
                 <span>
                   <br />
-                  Vorbestellung {count} ·{" "}
+                  {t("preorder")} {count} ·{" "}
                   {total.toLocaleString("de-DE", { style: "currency", currency: "EUR" })}
                 </span>
               ) : null}

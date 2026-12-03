@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LangSelect, useLang } from "./Language";
 
 const LINKS = [
-  { href: "#top", label: "Home" },
-  { href: "#drinks", label: "Drinks" },
-  { href: "#menu", label: "Menu" },
-  { href: "#kitchen", label: "Kitchen" },
+  { href: "#top", key: "home" as const },
+  { href: "#drinks", key: "drinks" as const },
+  { href: "#menu", key: "menu" as const },
+  { href: "#kitchen", key: "kitchen" as const },
 ];
 
 export default function Nav() {
+  const { t } = useLang();
   const [on, setOn] = useState("#top");
   const [menu, setMenu] = useState(false);
 
@@ -49,7 +51,7 @@ export default function Nav() {
               setMenu(false);
             }}
           >
-            {l.label}
+            {t(l.key)}
           </a>
         ))}
         <a
@@ -59,19 +61,20 @@ export default function Nav() {
           rel="noreferrer"
           onClick={() => setMenu(false)}
         >
-          Route
+          {t("route")}
         </a>
       </nav>
       <div className="nav-cta">
+        <LangSelect />
         <a className="btn btn-ghost nav-route-desk" href={mapsLink()} target="_blank" rel="noreferrer">
-          Route
+          {t("route")}
         </a>
         <a className="btn btn-yellow" href="#book">
-          Tisch <span className="arrow">→</span>
+          {t("table")} <span className="arrow">→</span>
         </a>
         <button
           className={`nav-burger ${menu ? "open" : ""}`}
-          aria-label="Menü"
+          aria-label={t("menu")}
           aria-expanded={menu}
           onClick={() => setMenu((v) => !v)}
         >

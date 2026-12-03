@@ -1,27 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { OFFERS } from "@/data/content";
+import { OFFERS, line } from "@/data/content";
+import { useLang } from "./Language";
 
 export default function Offers() {
+  const { lang } = useLang();
   const [i, setI] = useState(0);
   const o = OFFERS[i];
+  const title = line(lang, o.title);
   return (
     <section className="offers" id="offers">
       <div className="offer-card">
         <div className="offer-copy">
-          <p className="kicker">{o.kicker}</p>
+          <p className="kicker">{line(lang, o.kicker)}</p>
           <h3>
-            {o.title.split(" ").slice(0, -1).join(" ")} <span>{o.title.split(" ").slice(-1)}</span>
+            {title.split(" ").slice(0, -1).join(" ")} <span>{title.split(" ").slice(-1)}</span>
           </h3>
-          <p className="when">{o.when}</p>
-          <p style={{ margin: "10px 0 18px", opacity: 0.9 }}>{o.sub}</p>
-          <a className="btn btn-yellow" href="#book">{o.cta}</a>
+          <p className="when">{line(lang, o.when)}</p>
+          <p style={{ margin: "10px 0 18px", opacity: 0.9 }}>{line(lang, o.sub)}</p>
+          <a className="btn btn-yellow" href="#book">{line(lang, o.cta)}</a>
         </div>
         <div className="offer-photo">
           <img src={o.image} alt="" />
         </div>
-        <div className="save-badge">{o.save}</div>
+        <div className="save-badge">{line(lang, o.save)}</div>
         <button
           className="icon-btn"
           style={{ position: "absolute", left: 12, top: "50%" }}
