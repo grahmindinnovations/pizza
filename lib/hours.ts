@@ -4,7 +4,7 @@ function parseHM(hm: string) {
   const [h, m] = hm.split(":").map(Number);
   return h * 60 + m;
 }
-
+//ffj
 export function openingStatus(now = new Date()) {
   const day = now.getDay();
   const mins = now.getHours() * 60 + now.getMinutes();
