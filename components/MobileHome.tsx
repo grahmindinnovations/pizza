@@ -3,22 +3,18 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  CATEGORY_META,
   COMBOS,
   DRINKS,
   OFFERS,
-  PIZZAS,
   SIGNATURE,
   SITE,
   eur,
   line,
-  type Category,
 } from "@/data/content";
 import { openingStatus } from "@/lib/hours";
 import Booking from "./Booking";
 import { LangSelect, useLang } from "./Language";
-
-const CATS: Category[] = ["klassiker", "specials", "patata", "gourmet", "suess"];
+import MenuCard from "./MenuCard";
 
 export default function MobileHome() {
   const { lang, t, list } = useLang();
@@ -97,37 +93,7 @@ export default function MobileHome() {
         </div>
       </motion.section>
 
-      <section className="m-block" id="m-menu">
-        <div className="m-block-h">
-          <h2>{t("menuHead")}</h2>
-        </div>
-        <nav className="m-cats" aria-label={t("categories")}>
-          {CATS.map((c) => (
-            <a key={c} href={`#cat-${c}`}>
-              {line(lang, CATEGORY_META[c].title)}
-            </a>
-          ))}
-        </nav>
-        {CATS.map((c) => (
-          <div className="m-cat" id={`cat-${c}`} key={c}>
-            <h3>{line(lang, CATEGORY_META[c].title)}</h3>
-            <p>{line(lang, CATEGORY_META[c].intro)}</p>
-            {PIZZAS.filter((p) => p.category === c).map((p) => (
-              <article className="m-item" id={`pie-${p.id}`} key={p.id}>
-                <img src={p.image} alt="" />
-                <div>
-                  <h4>
-                    {p.name}
-                    {p.veg ? <span className="m-veg">{t("veg")}</span> : null}
-                  </h4>
-                  <p>{lang === "de" ? p.ingredients : p.ingredientsEn}</p>
-                </div>
-                <b>{eur(p.price, lang)}</b>
-              </article>
-            ))}
-          </div>
-        ))}
-      </section>
+      <MenuCard />
 
       <motion.section className="m-block" id="m-deals" {...fade}>
         <div className="m-block-h">
