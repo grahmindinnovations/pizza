@@ -54,21 +54,9 @@ export default function Nav() {
             {t(l.key)}
           </a>
         ))}
-        <a
-          className="nav-route-mobile"
-          href={mapsLink()}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => setMenu(false)}
-        >
-          {t("route")}
-        </a>
       </nav>
       <div className="nav-cta">
         <LangSelect />
-        <a className="btn btn-ghost nav-route-desk" href={mapsLink()} target="_blank" rel="noreferrer">
-          {t("route")}
-        </a>
         <a className="btn btn-yellow" href="#book">
           {t("table")} <span className="arrow">→</span>
         </a>
@@ -85,8 +73,4 @@ export default function Nav() {
       </div>
     </header>
   );
-}
-
-function mapsLink() {
-  return "https://www.google.com/maps/place/Proper+Pizza/@52.5160527,13.3049102,17z";
 }

@@ -1,6 +1,6 @@
 # Proper Pizza — Berlin Charlottenburg
 
-One-page Next.js site for **Proper Pizza**, Wilmersdorfer Str. 159, 10585 Berlin. Built to match the scroll-driven restaurant case study: rotating table, set-your-table, dining strips, pinned drink reel, 3D menu book, oven/dough wipe, and booking.
+Next.js website for **Proper Pizza** and the Melan coffee shop inside it, at Wilmersdorfer Str. 159, 10585 Berlin. The site includes the pizza menu, coffee cards, offers, and table booking.
 
 ```bash
 npm install

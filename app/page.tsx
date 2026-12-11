@@ -7,11 +7,10 @@ import Hero from "@/components/Hero";
 import Visit from "@/components/Visit";
 import Kitchen from "@/components/Kitchen";
 import DiningStrips from "@/components/DiningStrips";
-import DrinkReel from "@/components/DrinkReel";
+import MelanCoffee from "@/components/MelanCoffee";
 import Offers from "@/components/Offers";
 import MenuBook from "@/components/MenuBook";
 import OvenDough from "@/components/OvenDough";
-import Nights from "@/components/Nights";
 import Booking from "@/components/Booking";
 import Footer from "@/components/Footer";
 import MobileHome from "@/components/MobileHome";
@@ -29,11 +28,10 @@ export default function Home() {
         <Visit />
         <Kitchen />
         <DiningStrips />
-        <DrinkReel />
+        <MelanCoffee id="drinks" />
         <Offers />
         <MenuBook />
         <OvenDough />
-        <Nights />
         <Booking />
         <Footer />
         <Ticker />

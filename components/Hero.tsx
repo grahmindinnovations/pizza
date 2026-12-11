@@ -281,8 +281,8 @@ export default function Hero() {
               ))}
               <img src={dish.image} alt={dish.name} />
               <h3>{dish.name}</h3>
-              <p>{lang === "de" ? dish.ingredients : dish.ingredientsEn}</p>
-              <p style={{ marginTop: 8, fontWeight: 800 }}>{eur(dish.price, lang)}</p>
+              <p className="view-description">{lang === "de" ? dish.ingredients : dish.ingredientsEn}</p>
+              <p className="view-price" style={{ marginTop: 8, fontWeight: 800 }}>{eur(dish.price, lang)}</p>
               <button className="btn btn-crimson" style={{ marginTop: 16 }} onClick={() => setView(false)}>
                 {t("close")}
               </button>

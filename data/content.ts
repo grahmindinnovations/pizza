@@ -349,7 +349,7 @@ export const COMBOS = [
     id: "house",
     tag: { de: "Hauspizza", en: "Signature" },
     title: { de: "Haus-Proper-Fest", en: "House Proper Feast" },
-    sub: { de: "Proper + Pepperoni + 2 Getränke", en: "Proper + Pepperoni + 2 drinks" },
+    sub: { de: "Proper + Pepperoni", en: "Proper + Pepperoni" },
     photo: "/images/pizzas/proper.webp",
     old: 28,
     price: 22.5,
@@ -361,7 +361,7 @@ export const COMBOS = [
     id: "date",
     tag: { de: "Date Night", en: "Date night" },
     title: { de: "Tartufo für zwei", en: "Tartufo for two" },
-    sub: { de: "Tartufo + Crudo + 2 Spritz", en: "Tartufo + Crudo + 2 spritz" },
+    sub: { de: "Tartufo + Crudo", en: "Tartufo + Crudo" },
     photo: "/images/pizzas/tartufo.webp",
     old: 36,
     price: 29,
@@ -391,19 +391,17 @@ export const STRIPS = [
   { id: "slice", image: "/images/venue/brand-circle.jpg", label: { de: "Proper Stück", en: "Proper slice" }, copy: { de: "Wenn die Pizza zu gut ist", en: "When the pizza is too good" } },
   { id: "board", image: "/images/venue/pizza-board.jpg", label: { de: "Am Tisch", en: "At the table" }, copy: { de: "Geteilt schmeckt's lauter", en: "Shared, it tastes louder" } },
   { id: "marble", image: "/images/venue/oven-fire.jpg", label: { de: "Margherita", en: "Margherita" }, copy: { de: "Soße, Käse, fertig", en: "Sauce, cheese, done" } },
-  { id: "night", image: "/images/venue/restaurant-night.jpg", label: { de: "Spätabend", en: "Late night" }, copy: { de: "Do–Sa bis 1 Uhr", en: "Thu–Sat until 1" } },
   { id: "berlin", image: "/images/venue/berlin.jpg", label: { de: "Berlin", en: "Berlin" }, copy: { de: "Charlottenburg isst Proper", en: "Charlottenburg eats Proper" } },
 ];
 
-export const DRINKS = [
-  { id: "spritz", n: "01", name: "Aperol Spritz", image: "/images/drinks/spritz.jpg", blurb: { de: "Prosecco, Aperol, Soda. Terrassenstimmung an der Wilmersdorfer.", en: "Prosecco, Aperol, soda. Terrace energy on Wilmersdorfer." } },
-  { id: "oldf", n: "02", name: "Proper Old Fashioned", image: "/images/drinks/cocktail.jpg", blurb: { de: "Bourbon, Zucker, Orangenöl. Langsames Getränk, schnelle Pizza.", en: "Bourbon, sugar, orange oil. Slow drink, fast pizza." } },
-  { id: "limonata", n: "03", name: "Limonata", image: "/images/drinks/limonata.jpg", blurb: { de: "Kalt, bitter-süß, Sesam noch an den Fingern.", en: "Cold, bitter-sweet, sesame still on your fingers." } },
-  { id: "wine", n: "04", name: "Hauswein Rosso", image: "/images/drinks/wine.jpg", blurb: { de: "Ein Hausrot, der weiß, was er mit Pepperoni anfängt.", en: "A house red that knows what to do with pepperoni." } },
-  { id: "coffee", n: "05", name: "Espresso", image: "/images/drinks/coffee.jpg", blurb: { de: "Nach dem Tartufo. Kurz, dunkel, fertig.", en: "After the Tartufo. Short, dark, done." } },
-  { id: "cola", n: "06", name: "Proper Cola", image: "/images/drinks/cola.jpg", blurb: { de: "Eis, Glas, der Klassiker neben der Macho.", en: "Ice, glass, the classic next to Macho." } },
-  { id: "negroni", n: "07", name: "Negroni", image: "/images/drinks/cocktails.jpg", blurb: { de: "Gin, Wermut, Campari. Charlottenburg nach 22 Uhr.", en: "Gin, vermouth, Campari. Charlottenburg after 10." } },
-  { id: "spritz2", n: "08", name: "Limoncello Sour", image: "/images/venue/plated.jpg", blurb: { de: "Amalfi im Shaker, Berlin im Glas.", en: "Amalfi in a shaker, Berlin in the glass." } },
+export const COFFEES = [
+  { id: "espresso", name: "Espresso", price: 2.5, image: "/images/melan/espresso.jpeg", imagePosition: "center 55%" },
+  { id: "espresso-doppio", name: "Espresso Doppio", price: 3.8, image: "/images/melan/espresso-doppio.jpeg" },
+  { id: "espresso-macchiato", name: "Espresso Macchiato", price: 3.2, image: "/images/melan/espresso-macchiato.jpeg", imagePosition: "center 70%" },
+  { id: "americano", name: "Café Americano", price: 2.8, image: "/images/melan/cafe-americano.jpeg", imagePosition: "center 70%" },
+  { id: "flat-white", name: "Flat White", price: 3.8, image: "/images/melan/flat-white.jpeg" },
+  { id: "cappuccino", name: "Cappuccino", price: 3.8, image: "/images/melan/cappuccino.jpeg", imagePosition: "center 58%" },
+  { id: "latte-macchiato", name: "Latte Macchiato", price: 3.8, image: "/images/melan/latte-macchiato.jpeg", imagePosition: "35% center" },
 ];
 
 export const OFFERS = [
@@ -417,15 +415,6 @@ export const OFFERS = [
     image: "/images/pizzas/margherita.webp",
   },
   {
-    kicker: { de: "Happy Hour", en: "Happy hour" },
-    title: { de: "Spritz & Stück", en: "Spritz & slice" },
-    sub: { de: "Aperol + beliebige 20 cm", en: "Aperol + any 20cm" },
-    when: { de: "Mo–Fr 15–18 Uhr", en: "Mon–Fri 15–18" },
-    save: { de: "11,90 €", en: "€11.90" },
-    cta: { de: "Zur Bar", en: "To the bar" },
-    image: "/images/pizzas/pepperoni.webp",
-  },
-  {
     kicker: { de: "Familie", en: "Family" },
     title: { de: "60 cm Proper", en: "60cm Proper" },
     sub: { de: "Die große für den Tisch", en: "The big one for the table" },
@@ -436,68 +425,9 @@ export const OFFERS = [
   },
 ];
 
-export const NIGHTS = [
-  {
-    id: "opening",
-    day: { de: "NEU", en: "NEW" },
-    title: { de: "Eröffnung", en: "Grand opening" },
-    tag: { de: "Charlottenburg", en: "Charlottenburg" },
-    when: { de: "Wilmersdorfer Str. 159", en: "Wilmersdorfer Str. 159" },
-    copy: { de: "Luftballons hängen noch. Der Ofen ist schon laut. Berlins Proper-Tisch ist offen.", en: "Balloons still up. The oven is already loud. Berlin's Proper table is open." },
-    image: "/images/venue/maps-01.jpg",
-  },
-  {
-    id: "match",
-    day: { de: "SA", en: "SAT" },
-    title: { de: "Spieltag", en: "Match day" },
-    tag: { de: "Die Lounge", en: "The lounge" },
-    when: { de: "Samstag ab 15 Uhr", en: "Saturday from 15:00" },
-    copy: { de: "Patata auf dem Tisch, Cola im Glas, der Spielstand an der Wand.", en: "Patata on the table, cola in the glass, the score on the wall." },
-    image: "/images/venue/friends.jpg",
-  },
-  {
-    id: "date",
-    day: { de: "FR", en: "FRI" },
-    title: { de: "Date-Stück", en: "Date slice" },
-    tag: { de: "Signature", en: "Signature" },
-    when: { de: "Freitag ab 19 Uhr", en: "Friday from 19:00" },
-    copy: { de: "Tartufo, zwei Spritz, das Fenster zur Wilmersdorfer.", en: "Tartufo, two spritz, the window on Wilmersdorfer." },
-    image: "/images/venue/trattoria.jpg",
-  },
-  {
-    id: "late",
-    day: { de: "DO–SA", en: "THU–SAT" },
-    title: { de: "Später Ofen", en: "Late oven" },
-    tag: { de: "Wochenende", en: "Weekends" },
-    when: { de: "Bis 1 Uhr", en: "Until 1" },
-    copy: { de: "Der Teig schläft nicht. Charlottenburg auch nicht.", en: "The dough doesn't sleep. Neither does Charlottenburg." },
-    image: "/images/venue/restaurant-night.jpg",
-  },
-  {
-    id: "live",
-    day: { de: "FR", en: "FRI" },
-    title: { de: "Live-Sets", en: "Live sets" },
-    tag: { de: "Freitag", en: "Friday" },
-    when: { de: "Freitag 21 Uhr", en: "Friday 21:00" },
-    copy: { de: "Wenig Licht, Sesam in der Luft, eine Playlist, die dich nicht hetzt.", en: "Low lights, sesame in the air, a playlist that doesn't rush you." },
-    image: "/images/nights/concert.jpg",
-  },
-  {
-    id: "family",
-    day: { de: "SO", en: "SUN" },
-    title: { de: "Familien-Sonntag", en: "Family Sunday" },
-    tag: { de: "Sonntag", en: "Sunday" },
-    when: { de: "Sonntag 12–18 Uhr", en: "Sunday 12–18" },
-    copy: { de: "60 cm in der Mitte. Kinder, Cousins, extra Locasoße.", en: "60cm in the middle. Kids, cousins, extra Loca sauce." },
-    image: "/images/venue/table-spread.jpg",
-  },
-];
-
 export const ZONES = [
   { id: "window", name: "Fensterfront", photo: "/images/venue/maps-01.jpg" },
-  { id: "counter", name: "Theke", photo: "/images/venue/bar.jpg" },
   { id: "table", name: "Saal", photo: "/images/venue/dining.jpg" },
-  { id: "night", name: "Late table", photo: "/images/venue/restaurant-night.jpg" },
 ];
 
 export const BOOK_CHAPTERS = [

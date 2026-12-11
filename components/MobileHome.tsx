@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   COMBOS,
-  DRINKS,
   OFFERS,
   SIGNATURE,
   SITE,
@@ -15,6 +14,7 @@ import { openingStatus } from "@/lib/hours";
 import Booking from "./Booking";
 import { LangSelect, useLang } from "./Language";
 import MenuCard from "./MenuCard";
+import MelanCoffee from "./MelanCoffee";
 
 export default function MobileHome() {
   const { lang, t, list } = useLang();
@@ -127,19 +127,7 @@ export default function MobileHome() {
         </ul>
       </motion.section>
 
-      <motion.section className="m-block" id="m-drinks" {...fade}>
-        <div className="m-block-h">
-          <h2>{t("drinksHead")}</h2>
-        </div>
-        <div className="m-row m-drinks">
-          {DRINKS.map((d) => (
-            <article className="m-drink" key={d.id}>
-              <img src={d.image} alt="" />
-              <h3>{d.name}</h3>
-            </article>
-          ))}
-        </div>
-      </motion.section>
+      <MelanCoffee id="m-drinks" />
 
       <Booking id="m-book" />
 
