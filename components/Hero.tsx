@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CATEGORY_META, SIGNATURE, eur, line } from "@/data/content";
+import { CATEGORY_META, SIGNATURE, line } from "@/data/content";
 import { openingStatus } from "@/lib/hours";
 import { isPhone } from "@/lib/phone";
 import { useLang } from "./Language";
@@ -192,10 +192,7 @@ export default function Hero() {
             <em>{title.bottom}</em>
           </h1>
           <p className="hero-desc">{lang === "de" ? dish.descDe : dish.desc}</p>
-          <div className="hero-price">
-            <span className="price-pill">
-              <small>€</small> {eur(dish.price, lang).replace("€", "").trim()}
-            </span>
+          <div className="hero-actions">
             <button className="btn btn-white" onClick={() => setView(true)}>
               {t("viewDish")} <span className="arrow">→</span>
             </button>
@@ -282,7 +279,6 @@ export default function Hero() {
               <img src={dish.image} alt={dish.name} />
               <h3>{dish.name}</h3>
               <p className="view-description">{lang === "de" ? dish.ingredients : dish.ingredientsEn}</p>
-              <p className="view-price" style={{ marginTop: 8, fontWeight: 800 }}>{eur(dish.price, lang)}</p>
               <button className="btn btn-crimson" style={{ marginTop: 16 }} onClick={() => setView(false)}>
                 {t("close")}
               </button>

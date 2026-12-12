@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { LangSelect, useLang } from "./Language";
 
 const LINKS = [
-  { href: "#top", key: "home" as const },
+  { href: "/", key: "home" as const },
   { href: "#drinks", key: "drinks" as const },
   { href: "#menu", key: "menu" as const },
   { href: "#kitchen", key: "kitchen" as const },
+  { href: "/contact", key: "contact" as const },
 ];
 
 export default function Nav() {
@@ -17,8 +18,13 @@ export default function Nav() {
 
   useEffect(() => {
     const sync = () => {
-      const hash = window.location.hash || "#top";
-      setOn(hash);
+      if (window.location.pathname === "/contact") {
+        setOn("/contact");
+      } else if (window.location.pathname === "/") {
+        setOn(window.location.hash || "#top");
+      } else {
+        setOn(window.location.pathname);
+      }
     };
     sync();
     window.addEventListener("hashchange", sync);
@@ -33,7 +39,7 @@ export default function Nav() {
 
   return (
     <header className="nav">
-      <a className="nav-brand" href="#top">
+      <a className="nav-brand" href="/">
         <img id="nav-logo" src="/images/brand/logo.svg" alt="Proper Pizza" />
         <span className="nav-word">
           <b>Proper</b>

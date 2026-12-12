@@ -40,6 +40,10 @@ export default function Footer() {
           <a href="#visit">{t("beforeLink")}</a>
           <br />
           <a href="#book">{t("reserveLink")}</a>
+          <br />
+          <a href="/contact">{t("contact")}</a>
+          <br />
+          <a href="/impressum">{t("impressum")}</a>
         </p>
         <p className="tiny">{t("priceNote")}</p>
       </div>

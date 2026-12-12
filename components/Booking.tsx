@@ -34,8 +34,10 @@ export default function Booking({ id = "book" }: { id?: string }) {
   const [zone, setZone] = useState(ZONES[0].id);
   const [guests, setGuests] = useState(2);
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [ok, setOk] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const { t, list } = useLang();
   const { preorderNote, total, count } = useOrder();
   const dayNames = list("days");
@@ -46,10 +48,40 @@ export default function Booking({ id = "book" }: { id?: string }) {
   const picked = range[day];
   const zoneName = ZONES.find((z) => z.id === zone)?.name ?? "";
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    setOk(true);
+    if (!name.trim() || !email.trim() || !phone.trim()) return;
+    if (status === "sending") return;
+    setStatus("sending");
+
+    const preorder =
+      count > 0
+        ? `${count} items · ${total.toLocaleString("de-DE", { style: "currency", currency: "EUR"})}`
+        : "";
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "reservation",
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          date: longDate(picked.d, daysLong, monthsLong),
+          time,
+          zone: zones[ZONES.findIndex((z) => z.id === zone)] ?? zoneName,
+          guests,
+          preorder,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Reservation mail failed");
+      setOk(true);
+      setStatus("idle");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -103,16 +135,22 @@ export default function Booking({ id = "book" }: { id?: string }) {
           </div>
           <div className="fields">
             <input placeholder={t("name")} value={name} onChange={(e) => setName(e.target.value)} required />
-            <input placeholder={t("phone")} value={phone} onChange={(e) => setPhone(e.target.value)} required />
+            <input placeholder={t("email")} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <input placeholder={t("phone")} type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required />
             <div className="stepper">
               <button type="button" onClick={() => setGuests(Math.max(1, guests - 1))}>–</button>
               <b>{guests}</b>
               <button type="button" onClick={() => setGuests(Math.min(20, guests + 1))}>+</button>
             </div>
           </div>
-          <button className="btn btn-yellow" type="submit">
-            {t("askTable")} <span className="arrow">→</span>
+          <button className="btn btn-yellow" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "..." : t("askTable")} <span className="arrow">→</span>
           </button>
+          {status === "error" ? (
+            <p className="reservation-error" role="alert">
+              {t("messageError")}
+            </p>
+          ) : null}
         </form>
         <aside
           className="book-side"
