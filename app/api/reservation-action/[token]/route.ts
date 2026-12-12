@@ -91,7 +91,7 @@ export async function GET(
   });
 
   try {
-    await transporter.sendMail({
+    const info = await transporter.sendMail({
       from: process.env.MAIL_FROM || smtpUser,
       to: payload.email,
       subject,
@@ -99,6 +99,26 @@ export async function GET(
         ? `Reservation confirmed (${payload.id}). Date: ${payload.date}, time: ${payload.time}, guests: ${payload.guests}, zone: ${payload.zone}.`
         : `Reservation rejected (${payload.id}). Please contact Proper Pizza for another option.`,
       html,
+    });
+
+    const accepted = Array.isArray(info.accepted)
+      ? info.accepted.map(String)
+      : [];
+    if (!accepted.includes(payload.email) && accepted.length === 0) {
+      console.error("[mail] Customer recipient was rejected", {
+        rejected: info.rejected,
+        messageId: info.messageId,
+      });
+      return NextResponse.redirect(
+        new URL("/reservation-action/result?status=error", request.url)
+      );
+    }
+
+    console.info("[mail] Customer email accepted", {
+      action: payload.action,
+      recipient: payload.email,
+      accepted,
+      messageId: info.messageId,
     });
   } catch (error) {
     console.error("[mail] Customer reservation response failed", error);

@@ -14,6 +14,37 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#039;");
 }
 
+export async function GET() {
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+  const receiver = process.env.CONTACT_RECEIVER;
+
+  if (!smtpUser || !smtpPass || !receiver) {
+    return NextResponse.json(
+      { ok: false, error: "SMTP environment variables are missing" },
+      { status: 503 }
+    );
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: process.env.SMTP_SERVICE || "gmail",
+    auth: { user: smtpUser, pass: smtpPass.replace(/\s/g, "") },
+  });
+
+  try {
+    await transporter.verify();
+    console.info("[mail] SMTP authentication verified");
+    return NextResponse.json({ ok: true, status: "SMTP authenticated" });
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "Unknown SMTP error";
+    console.error("[mail] SMTP authentication failed", { reason });
+    return NextResponse.json(
+      { ok: false, error: "SMTP authentication failed" },
+      { status: 502 }
+    );
+  }
+}
+
 export async function POST(request: NextRequest) {
   let body: unknown;
 
@@ -207,8 +238,36 @@ export async function POST(request: NextRequest) {
       html,
     });
 
-    console.info(`[mail] Message sent successfully to ${receiver} (${info.messageId})`);
-    return NextResponse.json({ ok: true });
+    const accepted = Array.isArray(info.accepted)
+      ? info.accepted.map(String)
+      : [];
+    const rejected = Array.isArray(info.rejected)
+      ? info.rejected.map(String)
+      : [];
+
+    if (!accepted.includes(receiver) && accepted.length === 0) {
+      console.error("[mail] Gmail accepted no recipients", {
+        rejected,
+        messageId: info.messageId,
+      });
+      return NextResponse.json(
+        { error: "Mail recipient was rejected" },
+        { status: 502 }
+      );
+    }
+
+    console.info("[mail] Gmail delivery accepted", {
+      type,
+      recipient: receiver,
+      accepted,
+      rejected,
+      messageId: info.messageId,
+    });
+    return NextResponse.json({
+      ok: true,
+      messageId: info.messageId,
+      accepted,
+    });
   } catch (error) {
     const reason = error instanceof Error ? error.message : "Unknown SMTP error";
     console.error(`[mail] Message delivery failed: ${reason}`);
