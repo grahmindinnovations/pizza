@@ -105,7 +105,7 @@ export async function GET(
       ? info.accepted.map(String)
       : [];
     if (!accepted.includes(payload.email) && accepted.length === 0) {
-      console.error("[mail] Customer recipient was rejected", {
+      console.error("[mail] DELIVERY ERROR: customer recipient was rejected", {
         rejected: info.rejected,
         messageId: info.messageId,
       });
@@ -114,11 +114,15 @@ export async function GET(
       );
     }
 
-    console.info("[mail] Customer email accepted", {
+    console.info("[mail] CUSTOMER DELIVERY SUCCESS", {
       action: payload.action,
+      from: process.env.MAIL_FROM || smtpUser,
       recipient: payload.email,
       accepted,
+      rejected: info.rejected,
       messageId: info.messageId,
+      smtpResponse: info.response,
+      timestamp: new Date().toISOString(),
     });
   } catch (error) {
     console.error("[mail] Customer reservation response failed", error);

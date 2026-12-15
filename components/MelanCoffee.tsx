@@ -1,10 +1,10 @@
 "use client";
 
-import { COFFEES } from "@/data/content";
+import { COFFEES, eur } from "@/data/content";
 import { useLang } from "./Language";
 
 export default function MelanCoffee({ id }: { id: string }) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
 
   return (
     <section className="melan-sec" id={id}>
@@ -26,6 +26,7 @@ export default function MelanCoffee({ id }: { id: string }) {
               />
             </div>
             <h3>{coffee.name}</h3>
+            <p className="melan-coffee-price">{eur(coffee.price, lang)}</p>
           </li>
         ))}
       </ul>

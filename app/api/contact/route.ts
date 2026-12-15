@@ -46,6 +46,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  console.info("[mail] === Contact submission started ===");
   let body: unknown;
 
   try {
@@ -66,7 +67,13 @@ export async function POST(request: NextRequest) {
   const receiver = process.env.CONTACT_RECEIVER;
 
   if (!smtpUser || !smtpPass || !receiver) {
-    console.error("[mail] Configuration error: missing SMTP_USER, SMTP_PASS, or CONTACT_RECEIVER");
+    console.error("[mail] CONFIG ERROR", {
+      missing: {
+        SMTP_USER: !smtpUser,
+        SMTP_PASS: !smtpPass,
+        CONTACT_RECEIVER: !receiver,
+      },
+    });
     return NextResponse.json({ error: "Mail service unavailable" }, { status: 503 });
   }
 
@@ -246,7 +253,7 @@ export async function POST(request: NextRequest) {
       : [];
 
     if (!accepted.includes(receiver) && accepted.length === 0) {
-      console.error("[mail] Gmail accepted no recipients", {
+      console.error("[mail] DELIVERY ERROR: Gmail accepted no recipients", {
         rejected,
         messageId: info.messageId,
       });
@@ -256,12 +263,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    console.info("[mail] Gmail delivery accepted", {
+    console.info("[mail] DELIVERY SUCCESS", {
       type,
+      from: process.env.MAIL_FROM || smtpUser,
       recipient: receiver,
+      replyTo: replyTo || null,
       accepted,
       rejected,
       messageId: info.messageId,
+      smtpResponse: info.response,
+      timestamp: new Date().toISOString(),
     });
     return NextResponse.json({
       ok: true,

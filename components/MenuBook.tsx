@@ -4,9 +4,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BOOK_CHAPTERS,
   CATEGORY_META,
+  COFFEES,
   PIZZAS,
   eur,
   line,
+  pizzaSizePrices,
   type Category,
 } from "@/data/content";
 import { isPhone } from "@/lib/phone";
@@ -27,17 +29,33 @@ function MenuList({ cat }: { cat: Category }) {
       <p className="page-kicker">{line(lang, meta.kicker)}</p>
       <h3 className="page-title">{line(lang, meta.title)}</h3>
       <p className="page-intro">{line(lang, meta.intro)}</p>
-      {items.map((p) => (
-        <div className="menu-line" key={p.id}>
-          <div>
-            <b>
-              {p.name} {p.veg ? "●" : ""}
-            </b>
-            <small>{lang === "de" ? p.ingredients : p.ingredientsEn}</small>
-          </div>
-          <span>{eur(p.price, lang)}</span>
-        </div>
-      ))}
+      {cat === "drinks"
+        ? COFFEES.map((drink) => (
+            <div className="menu-line" key={drink.id}>
+              <div><b>{drink.name}</b></div>
+              <span>{eur(drink.price, lang)}</span>
+            </div>
+          ))
+        : items.map((p) => (
+            <div className="menu-line" key={p.id}>
+              <div>
+                <b>
+                  {p.name} {p.veg ? "●" : ""}
+                </b>
+                <small>{lang === "de" ? p.ingredients : p.ingredientsEn}</small>
+                {cat !== "suess" ? (
+                  <div className="book-sizes">
+                    {pizzaSizePrices(p).map((price, i) => (
+                      <span key={i}>
+                        {[20, 30, 40, 60][i]} cm · {eur(price, lang)}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+              {cat === "suess" ? <span>{eur(p.price, lang)}</span> : null}
+            </div>
+          ))}
     </div>
   );
 }
@@ -112,11 +130,6 @@ export default function MenuBook() {
         back: <PhotoPage cat="specials" />,
       },
       {
-        id: "patata",
-        front: <MenuList cat="patata" />,
-        back: <PhotoPage cat="patata" />,
-      },
-      {
         id: "gourmet",
         front: <MenuList cat="gourmet" />,
         back: <PhotoPage cat="gourmet" />,
@@ -125,6 +138,11 @@ export default function MenuBook() {
         id: "suess",
         front: <MenuList cat="suess" />,
         back: <PhotoPage cat="suess" />,
+      },
+      {
+        id: "drinks",
+        front: <MenuList cat="drinks" />,
+        back: <PhotoPage cat="drinks" />,
       },
     ],
     []

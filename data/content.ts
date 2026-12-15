@@ -8,9 +8,9 @@ export function line(lang: UILang, text: Bi | string) {
 export type Category =
   | "klassiker"
   | "specials"
-  | "patata"
   | "gourmet"
-  | "suess";
+  | "suess"
+  | "drinks";
 
 export type Pizza = {
   id: string;
@@ -18,6 +18,7 @@ export type Pizza = {
   nameDe?: string;
   category: Category;
   price: number;
+  sizes?: [number, number, number, number];
   desc: string;
   descDe: string;
   ingredients: string;
@@ -61,7 +62,7 @@ export const PIZZAS: Pizza[] = [
     id: "proper",
     name: "Proper Pizza",
     category: "klassiker",
-    price: 9.5,
+    price: 8.9,
     desc: "The house pie. Proper sauce, Proper cheese, pepperoni, prosciutto, mushrooms, sesame crust.",
     descDe:
       "Die Hauspizza. Propersoße, Properkäse, Peperoni, Rinderschinken, Pilze, Sesamkruste.",
@@ -74,7 +75,7 @@ export const PIZZAS: Pizza[] = [
     id: "margherita",
     name: "Margherita",
     category: "klassiker",
-    price: 7.5,
+    price: 6.9,
     desc: "The quiet one. Proper sauce, Proper cheese, sesame. Nothing extra, nothing missing.",
     descDe: "Die Ruhige. Propersoße, Properkäse, Sesam. Nichts extra, nichts zu wenig.",
     ingredients: "Propersoße, Properkäse, Sesam",
@@ -87,7 +88,7 @@ export const PIZZAS: Pizza[] = [
     id: "pepperoni",
     name: "Pepperoni",
     category: "klassiker",
-    price: 9.5,
+    price: 8.9,
     desc: "Beef pepperoni, mushrooms, Proper cheese, sesame. The weeknight legend.",
     descDe: "Rinderwurst, Pilze, Properkäse, Sesam. Die Legende für jeden Abend.",
     ingredients: "Propersoße, Properkäse, Rinderwurst, Pilze, Sesam",
@@ -99,7 +100,7 @@ export const PIZZAS: Pizza[] = [
     id: "funghi",
     name: "Funghi Heaven",
     category: "klassiker",
-    price: 8.0,
+    price: 7.9,
     desc: "Mushrooms over Proper sauce and cheese, sesame crust.",
     descDe: "Pilze auf Propersoße und Properkäse, Sesamkruste.",
     ingredients: "Propersoße, Properkäse, Pilze, Sesam",
@@ -111,7 +112,7 @@ export const PIZZAS: Pizza[] = [
     id: "vegetarian",
     name: "Vegetarian",
     category: "klassiker",
-    price: 8.5,
+    price: 8.9,
     desc: "Zucchini, aubergine, mushrooms, peppers — a full garden on sesame.",
     descDe: "Zucchini, Aubergine, Pilze, Paprika — der ganze Garten auf Sesam.",
     ingredients: "Propersoße, Properkäse, Zucchini, Aubergine, Pilze, Paprika, Sesam",
@@ -123,7 +124,7 @@ export const PIZZAS: Pizza[] = [
     id: "prosciutto",
     name: "Prosciutto",
     category: "klassiker",
-    price: 9.5,
+    price: 8.9,
     desc: "Beef ham, mushrooms, Proper cheese, sesame.",
     descDe: "Rinderschinken, Pilze, Properkäse, Sesam.",
     ingredients: "Propersoße, Properkäse, Rinderschinken, Pilze, Sesam",
@@ -134,7 +135,7 @@ export const PIZZAS: Pizza[] = [
     id: "macho",
     name: "Macho",
     category: "specials",
-    price: 9.5,
+    price: 8.9,
     desc: "Chicken meatballs, Macho sauce swirl, spices, sesame. Loud on purpose.",
     descDe: "Hähnchenbällchen, Machosoße, Gewürze, Sesam. Laut, mit Absicht.",
     ingredients: "Propersoße, Properkäse, Machosoße, Hähnchenfleischbällchen, Gewürze, Sesam",
@@ -143,10 +144,34 @@ export const PIZZAS: Pizza[] = [
     signature: true,
   },
   {
+    id: "chicken-filet",
+    name: "Chicken Filet Pizza",
+    category: "specials",
+    price: 8.9,
+    desc: "Chicken fillet, Proper sauce, cheese and spices on a sesame crust.",
+    descDe: "Hähnchenfilet, Propersoße, Käse und Gewürze auf Sesamkruste.",
+    ingredients: "Propersoße, Properkäse, Hähnchenfilet, Gewürze, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, chicken fillet, spices, sesame",
+    image: "/images/pizzas/chickenfiletpizza2.png",
+    signature: true,
+  },
+  {
+    id: "scampi",
+    name: "Scampi Pizza",
+    category: "specials",
+    price: 8.9,
+    desc: "Shrimp, Proper sauce and cheese on a sesame crust.",
+    descDe: "Shrimps, Propersoße und Käse auf Sesamkruste.",
+    ingredients: "Propersoße, Properkäse, Shrimps, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, shrimp, sesame",
+    image: "/images/pizzas/schrimppizza2.png",
+    signature: true,
+  },
+  {
     id: "loca",
     name: "Loca",
     category: "specials",
-    price: 9.5,
+    price: 8.9,
     desc: "Beef sausage and Loca sauce. A little wild, a lot of Proper.",
     descDe: "Rinderwurst und Locasoße. Ein bisschen wild, sehr Proper.",
     ingredients: "Propersoße, Properkäse, Rinderwurst, Locasoße, Sesam",
@@ -157,7 +182,7 @@ export const PIZZAS: Pizza[] = [
     id: "bbq",
     name: "BBQ Chicken",
     category: "specials",
-    price: 9.5,
+    price: 8.9,
     desc: "BBQ sauce, chicken meatballs, spices, sesame.",
     descDe: "BBQ-Soße, Hähnchenbällchen, Gewürze, Sesam.",
     ingredients: "Propersoße, Properkäse, BBQ-Soße, Hähnchenfleischbällchen, Gewürze, Sesam",
@@ -168,7 +193,7 @@ export const PIZZAS: Pizza[] = [
     id: "oriental",
     name: "Oriental",
     category: "specials",
-    price: 9.5,
+    price: 8.9,
     desc: "Sucuk and egg on Proper sauce. Breakfast energy, dinner hours.",
     descDe: "Sucuk und Ei auf Propersoße. Frühstücksenergie, Abendstunden.",
     ingredients: "Propersoße, Properkäse, Sucuk, Ei, Sesam",
@@ -179,7 +204,7 @@ export const PIZZAS: Pizza[] = [
     id: "burger",
     name: "Cheeseburger",
     category: "specials",
-    price: 9.5,
+    price: 8.9,
     desc: "Cheeseburger sauce, salad, beef ham, chicken balls, pickles, onion, tomato.",
     descDe:
       "Cheeseburgersoße, Eisbergsalat, Rinderschinken, Hähnchenbällchen, Gurken, Zwiebel, Tomate.",
@@ -190,61 +215,10 @@ export const PIZZAS: Pizza[] = [
     image: "/images/pizzas/burger.webp",
   },
   {
-    id: "patata",
-    name: "Patata",
-    category: "patata",
-    price: 9.5,
-    desc: "Chicken meatballs and potato wedges. Comfort, sliced.",
-    descDe: "Hähnchenbällchen und Kartoffelecken. Comfort, in Stücken.",
-    ingredients: "Propersoße, Properkäse, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
-    ingredientsEn: "Proper sauce, Proper cheese, chicken meatballs, potato wedges, sesame",
-    image: "/images/pizzas/patata.webp",
-    signature: true,
-  },
-  {
-    id: "patata-macho",
-    name: "Patata Macho",
-    category: "patata",
-    price: 9.5,
-    desc: "Patata, then Macho sauce. Twice as loud.",
-    descDe: "Patata, dazu Machosoße. Doppelt so laut.",
-    ingredients:
-      "Propersoße, Properkäse, Machosoße, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
-    ingredientsEn:
-      "Proper sauce, Proper cheese, Macho sauce, chicken meatballs, potato wedges, sesame",
-    image: "/images/pizzas/patata-macho.webp",
-  },
-  {
-    id: "patata-loca",
-    name: "Patata Loca",
-    category: "patata",
-    price: 9.5,
-    desc: "Potato wedges, chicken balls, Loca sauce.",
-    descDe: "Kartoffelecken, Hähnchenbällchen, Locasoße.",
-    ingredients:
-      "Propersoße, Properkäse, Locasoße, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
-    ingredientsEn:
-      "Proper sauce, Proper cheese, Loca sauce, chicken meatballs, potato wedges, sesame",
-    image: "/images/pizzas/patata-loca.webp",
-  },
-  {
-    id: "patata-bbq",
-    name: "Patata BBQ",
-    category: "patata",
-    price: 9.5,
-    desc: "Wedges, chicken, BBQ. Game-night pizza.",
-    descDe: "Ecken, Hähnchen, BBQ. Die Pizza für den Spieltag.",
-    ingredients:
-      "Propersoße, Properkäse, BBQ-Soße, Hähnchenfleischbällchen, Kartoffelecken, Sesam",
-    ingredientsEn:
-      "Proper sauce, Proper cheese, BBQ sauce, chicken meatballs, potato wedges, sesame",
-    image: "/images/pizzas/patata-bbq.webp",
-  },
-  {
     id: "tartufo",
     name: "Tartufo",
     category: "gourmet",
-    price: 12.5,
+    price: 10.9,
     desc: "White truffle cream, mushrooms, truffle oil, sesame. The quiet flex.",
     descDe: "Weiße Trüffelsoße, Pilze, Trüffelöl, Sesam. Der leise Flex.",
     ingredients: "Weiße Trüffelsoße, Propersoße, frische Pilze, Trüffelöl, Sesam",
@@ -254,10 +228,22 @@ export const PIZZAS: Pizza[] = [
     signature: true,
   },
   {
+    id: "lachs",
+    name: "Lachs Pizza",
+    category: "gourmet",
+    price: 10.9,
+    desc: "Smoked salmon, Proper sauce and cheese with fresh herbs on a sesame crust.",
+    descDe: "Geräucherter Lachs, Propersoße und Käse mit frischen Kräutern auf Sesamkruste.",
+    ingredients: "Propersoße, Properkäse, geräucherter Lachs, Kräuter, Sesam",
+    ingredientsEn: "Proper sauce, Proper cheese, smoked salmon, herbs, sesame",
+    image: "/images/pizzas/salmonpizza2.png",
+    signature: true,
+  },
+  {
     id: "crudo",
     name: "Crudo Rucola",
     category: "gourmet",
-    price: 9.5,
+    price: 8.9,
     desc: "Smoked beef fillet, rocket, tomato, parmesan. Dressed after the oven.",
     descDe: "Geräuchertes Rinderfilet, Rucola, Tomate, Parmesan. Nach dem Ofen angezogen.",
     ingredients:
@@ -271,7 +257,7 @@ export const PIZZAS: Pizza[] = [
     id: "four-cheese",
     name: "4 Cheeses",
     category: "gourmet",
-    price: 9.5,
+    price: 8.9,
     desc: "Four-cheese sauce, mozzarella, parmesan, gorgonzola. A dairy argument, settled.",
     descDe: "Vier-Käse-Soße, Mozzarella, Parmesan, Gorgonzola. Die Käsefrage, geklärt.",
     ingredients: "4-Käse-Soße, Properkäse, Parmesan, Mozzarella, Gorgonzola, Sesam",
@@ -284,7 +270,7 @@ export const PIZZAS: Pizza[] = [
     id: "tuna",
     name: "Tuna",
     category: "gourmet",
-    price: 9.5,
+    price: 8.9,
     desc: "Tuna on Proper sauce and cheese. Clean, salty, done.",
     descDe: "Thunfisch auf Propersoße und Käse. Klar, salzig, fertig.",
     ingredients: "Propersoße, Properkäse, Thunfisch, Sesam",
@@ -295,7 +281,7 @@ export const PIZZAS: Pizza[] = [
     id: "rucola",
     name: "Rucola",
     category: "gourmet",
-    price: 9.5,
+    price: 8.9,
     desc: "Smoked beef, rocket, tomato, parmesan.",
     descDe: "Geräuchertes Rind, Rucola, Tomate, Parmesan.",
     ingredients:
@@ -328,7 +314,58 @@ export const PIZZAS: Pizza[] = [
     veg: true,
     image: "/images/pizzas/nutella.webp",
   },
+  {
+    id: "trilece",
+    name: "Trilece",
+    category: "suess",
+    price: 4.9,
+    desc: "Three-milk cake with a soft, sweet finish.",
+    descDe: "Karamellisierter Drei-Milch-Kuchen.",
+    ingredients: "Drei-Milch-Kuchen",
+    ingredientsEn: "Three-milk cake",
+    veg: true,
+    image: "/images/pizzas/trilece.png",
+  },
+  {
+    id: "kokos-tiramisu",
+    name: "Kokos-Tiramisu",
+    category: "suess",
+    price: 4.9,
+    desc: "Creamy tiramisu with coconut.",
+    descDe: "Cremiges Tiramisu mit Kokos.",
+    ingredients: "Tiramisu, Kokos",
+    ingredientsEn: "Tiramisu, coconut",
+    veg: true,
+    image: "/images/pizzas/kokos-tiramisu.png",
+  },
 ];
+
+const PIZZA_SIZE_PRICES: Record<string, [number, number, number, number]> = {
+  proper: [8.9, 13.9, 21.9, 37.9],
+  margherita: [6.9, 10.9, 17.9, 29.9],
+  pepperoni: [8.9, 12.9, 20.9, 35.9],
+  funghi: [7.9, 12.9, 18.9, 33.9],
+  vegetarian: [8.9, 12.9, 19.9, 31.9],
+  prosciutto: [8.9, 13.9, 22.9, 38.9],
+  macho: [8.9, 13.9, 21.9, 37.9],
+  loca: [8.9, 13.9, 21.9, 37.9],
+  bbq: [8.9, 13.9, 21.9, 37.9],
+  oriental: [8.9, 13.9, 21.9, 37.9],
+  burger: [8.9, 13.9, 21.9, 37.9],
+  tartufo: [10.9, 15.9, 23.9, 42.9],
+  crudo: [8.9, 13.9, 21.9, 37.9],
+  "four-cheese": [8.9, 13.9, 21.9, 37.9],
+  tuna: [8.9, 12.9, 20.9, 35.9],
+  rucola: [8.9, 13.9, 21.9, 37.9],
+  scampi: [8.9, 13.9, 21.9, 37.9],
+  "chicken-filet": [8.9, 13.9, 21.9, 37.9],
+  lach: [10.9, 15.9, 23.9, 42.9],
+  lachs: [10.9, 15.9, 23.9, 42.9],
+};
+
+export function pizzaSizePrices(pizza: Pizza): [number, number, number, number] {
+  return pizza.sizes ?? PIZZA_SIZE_PRICES[pizza.id] ?? [pizza.price, pizza.price, pizza.price, pizza.price];
+}
 
 export const SIGNATURE = PIZZAS.filter((p) => p.signature);
 
@@ -373,7 +410,7 @@ export const COMBOS = [
     id: "group",
     tag: { de: "Gruppe", en: "Group" },
     title: { de: "Tisch Charlottenburg", en: "Charlottenburg table" },
-    sub: { de: "2× 40 cm + Patata + 1,5 l", en: "2× 40cm + Patata + 1.5l" },
+    sub: { de: "2× 40 cm + 1,5 l", en: "2× 40cm + 1.5l" },
     photo: "/images/venue/friends.jpg",
     old: 52,
     price: 42,
@@ -402,6 +439,7 @@ export const COFFEES = [
   { id: "flat-white", name: "Flat White", price: 3.8, image: "/images/melan/flat-white.jpeg" },
   { id: "cappuccino", name: "Cappuccino", price: 3.8, image: "/images/melan/cappuccino.jpeg", imagePosition: "center 58%" },
   { id: "latte-macchiato", name: "Latte Macchiato", price: 3.8, image: "/images/melan/latte-macchiato.jpeg", imagePosition: "35% center" },
+  { id: "tee", name: "Tee", price: 4.0, image: "/images/melan/cafe-americano.jpeg" },
 ];
 
 export const OFFERS = [
@@ -434,9 +472,9 @@ export const BOOK_CHAPTERS = [
   { id: "cover", label: { de: "Cover", en: "Cover" } },
   { id: "klassiker", label: { de: "Klassiker", en: "Classics" } },
   { id: "specials", label: { de: "Specials", en: "Specials" } },
-  { id: "patata", label: { de: "Patata", en: "Patata" } },
   { id: "gourmet", label: { de: "Gourmet", en: "Gourmet" } },
   { id: "suess", label: { de: "Süßes", en: "Sweet" } },
+  { id: "drinks", label: { de: "Kaffee & Tee", en: "Coffee & Tea" } },
 ];
 
 export const CATEGORY_META: Record<
@@ -455,23 +493,23 @@ export const CATEGORY_META: Record<
     photo: "/images/pizzas/macho.webp",
     intro: { de: "Macho, Loca, BBQ, Oriental — die lauten Seiten.", en: "Macho, Loca, BBQ, Oriental — the loud pages." },
   },
-  patata: {
-    title: { de: "Patata", en: "Patata" },
-    kicker: { de: "Kapitel III", en: "Chapter III" },
-    photo: "/images/pizzas/patata.webp",
-    intro: { de: "Kartoffelecken auf Pizza. Berlin hat verstanden.", en: "Potato wedges on pizza. Berlin got it." },
-  },
   gourmet: {
     title: { de: "Gourmet", en: "Gourmet" },
-    kicker: { de: "Kapitel IV", en: "Chapter IV" },
+    kicker: { de: "Kapitel III", en: "Chapter III" },
     photo: "/images/pizzas/tartufo.webp",
     intro: { de: "Trüffel, Crudo, vier Käse. Wenn es Proper sein soll.", en: "Truffle, crudo, four cheeses. When it has to be Proper." },
   },
   suess: {
     title: { de: "Süßes", en: "Sweet" },
-    kicker: { de: "Kapitel V", en: "Chapter V" },
+    kicker: { de: "Kapitel IV", en: "Chapter IV" },
     photo: "/images/pizzas/nutella.webp",
-    intro: { de: "Caprese zum Teilen. Nutella zum Schluss.", en: "Caprese to share. Nutella to finish." },
+    intro: { de: "Trilece, Kokos-Tiramisu und mehr.", en: "Trilece, coconut tiramisu and more." },
+  },
+  drinks: {
+    title: { de: "Kaffee & Tee", en: "Coffee & Tea" },
+    kicker: { de: "Kapitel V", en: "Chapter V" },
+    photo: "/images/melan/cappuccino.jpeg",
+    intro: { de: "Heiße Getränke für jede Tageszeit.", en: "Hot drinks for every time of day." },
   },
 };
 
